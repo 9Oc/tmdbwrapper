@@ -42,6 +42,7 @@ class ProviderName(Enum):
     ARTE_AMAZON_CHANNEL = "Arte Amazon Channel"
     ARTE_BOUTIQUE = "ARTE Boutique"
     ARTHAUS_PLUS = "Arthaus+"
+    ARTHAUS_AMAZON_CHANNEL = "Amazon Arthaus Channel"
     ARTHOUSE_CNMA = "ArthouseCNMA"
     ARTHOUSE_CNMA_AMAZON_CHANNEL = "Arthouse CNMA Amazon Channel"
     ASIANCRUSH = "AsianCrush"
@@ -511,6 +512,16 @@ class Provider:
         },
         ProviderName.ARTE_BOUTIQUE.value: {"arte boutique", "arteboutique", "arte vod", "artevod"},
         ProviderName.ARTHAUS_PLUS.value: {"arthaus+", "arthaus plus"},
+        ProviderName.ARTHAUS_AMAZON_CHANNEL.value: {
+            "arthaus amazon channel",
+            "arthaus amazon channels",
+            "amazon arthaus channel",
+            "amazon arthaus channels",
+            "arthaus+ amazon channel",
+            "arthaus+ amazon channels",
+            "amazon arthaus+ channel",
+            "amazon arthaus+ channels",
+        },
         ProviderName.ARTHOUSE_CNMA.value: {"arthouse cnma", "arthousecnma"},
         ProviderName.ARTHOUSE_CNMA_AMAZON_CHANNEL.value: {
             "arthouse cnma amazon channel",
