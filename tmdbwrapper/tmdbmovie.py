@@ -404,6 +404,7 @@ class ProviderName(Enum):
     YOUTUBE_FREE = "YouTube Free"
     YOUTUBE_PREMIUM = "YouTube Premium"
     YOUTUBE_TV = "YouTube TV"
+    YOW_TV = "YOW.tv"
     VOYO = "Voyo"
     ZDF = "ZDF"
     ZEE5 = "Zee5"
@@ -1251,14 +1252,15 @@ class Provider:
             "xive tv documentaries amazon channels",
         },
         ProviderName.XUMO_PLAY.value: {"xumo play"},
-        ProviderName.YLE_AREENA.value: {"yle areena"},
+        ProviderName.YLE_AREENA.value: {"yle areena", "yleareena"},
         ProviderName.YOUTUBE.value: {"youtube"},
         ProviderName.YOUTUBE_FREE.value: {"youtube free"},
         ProviderName.YOUTUBE_PREMIUM.value: {"youtube premium"},
-        ProviderName.YOUTUBE_TV.value: {"youtube tv"},
+        ProviderName.YOUTUBE_TV.value: {"youtube tv", "youtubetv"},
+        ProviderName.YOW_TV.value: {"yow.tv", "yowtv", "yow tv"},
         ProviderName.VOYO.value: {"voyo"},
         ProviderName.ZDF.value: {"zdf"},
-        ProviderName.ZEE5.value: {"zee5"},
+        ProviderName.ZEE5.value: {"zee5", "zee 5"},
     }
     # build reverse lookup: maps lowercased alias or canonical -> ProviderName
     REVERSE_LOOKUP: ClassVar[dict[str, ProviderName]] = {}
