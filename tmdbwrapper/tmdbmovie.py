@@ -18,12 +18,14 @@ class ProviderName(Enum):
     ACORNTV_AMAZON_CHANNEL = "AcornTV Amazon Channel"
     ACORNTV_APPLE_TV = "Acorn TV Apple TV"
     ACTION_MAX_AMAZON_CHANNEL = "Action Max Amazon Channel"
+    ADRENALIN_AMAZON_CHANNEL = "Adrenalin Amazon channel"
     ADRENALINA_PURA_AMAZON_CHANNEL = "Adrenalina Pura Amazon channel"
     ADULT_SWIM = "Adult Swim"
     ALLBLK = "ALLBLK"
     ALLENTE = "Allente"
     ALLESKINO = "Alleskino"
     ALLESKINO_AMAZON_CHANNEL = "Alleskino Amazon Channel"
+    AMASIA_PLUS_AMAZON_CHANNEL = "Amasia+ Amazon Channel"
     AMAZON_PRIME_VIDEO = "Amazon Prime Video"
     AMC = "AMC"
     AMC_CHANNELS_AMAZON_CHANNEL = "AMC Channels Amazon Channel"
@@ -50,6 +52,7 @@ class ProviderName(Enum):
     AXN_BLACK_AMAZON_CHANNEL = "AXN Black Amazon Channel"
     AXN_WHITE_AMAZON_CHANNEL = "AXN White Amazon Channel"
     A_AND_E = "A&E"
+    BATTLEZONE_AMAZON_CHANNEL = "BATTLEZONE Amazon Channel"
     BBC_AMERICA = "BBC America"
     BBC_IPLAYER = "BBC iPlayer"
     BBOX_VOD = "Bbox VOD"
@@ -107,6 +110,7 @@ class ProviderName(Enum):
     DANIME_AMAZON_CHANNEL = "dAnime Amazon Channel"
     DEKKOO = "Dekkoo"
     DIAMOND_FILMS_AMAZON_CHANNEL = "Diamond Films Amazon Channel"
+    DISASTER_X_AMAZON_CHANNEL = "Disaster X Amazon Channel"
     DISCOVERY_PLUS = "Discovery+"
     DISCOVERY_PLUS_AMAZON_CHANNEL = "Discovery+ Amazon Channel"
     DISNEYNOW = "DisneyNOW"
@@ -136,6 +140,7 @@ class ProviderName(Enum):
     FILMLEGENDEN_AMAZON_CHANNEL = "Filmlegenden Amazon Channel"
     FILMO = "FILMO"
     FILMOTEKET = "Filmoteket"
+    FILMPALAST_AMAZON_CHANNEL = "Filmpalast Amazon Channel"
     FILMSTRIBEN = "Filmstriben"
     FILMTASTIC = "Filmtastic"
     FILMTASTIC_AMAZON_CHANNEL = "Filmtastic Amazon Channel"
@@ -149,6 +154,7 @@ class ProviderName(Enum):
     FOD_CHANNEL_AMAZON_CHANNEL = "FOD Channel Amazon Channel"
     FOUND_TV = "FOUND TV"
     FOXTEL_NOW = "Foxtel Now"
+    FRANATIC_AMAZON_CHANNEL = "Franatic Amazon Channel"
     FREEFORM = "Freeform"
     FREE_MOVIES_PLUS = "Free Movies Plus"
     FREENET_MEINVOD = "Freenet meinVOD"
@@ -216,9 +222,11 @@ class ProviderName(Enum):
     LIONSGATE_PLUS_AMAZON_CHANNELS = "Lionsgate+ Amazon Channels"
     LOOKE = "Looke"
     LOOKE_AMAZON_CHANNEL = "Looke Amazon Channel"
+    LOVE_AND_PASSION_AMAZON_CHANNEL = "Love and Passion Amazon Channel"
     LOVE_NATURE_AMAZON_CHANNEL = "Love Nature Amazon Channel"
     LRT_EPIKA = "LRT Epika"
     LTV_ONE = "LTV1"
+    MADE_IN_EUROPE_AMAZON_CHANNEL = "Made in Europe Amazon Channel"
     MAGELLAN_TV = "Magellan TV"
     MAGENTA_TV = "MagentaTV"
     MAGENTA_TV_PLUS = "Magenta TV+"
@@ -287,6 +295,7 @@ class ProviderName(Enum):
     PREMIERE_MAX = "Premiere Max"
     PREMIERY_CANAL_PLUS = "Premiery Canal+"
     PRIMA_PLUS = "Prima Plus"
+    PROSIEBEN_FUN_AMAZON_CHANNEL = "ProSieben Fun Amazon Channel"
     PURE_FLIX = "Pure Flix"
     QUEENS_CLUB = "Queens Club"
     QUEENS_CLUB_AMAZON_CHANNEL = "Queens Club Amazon Channel"
@@ -306,6 +315,7 @@ class ProviderName(Enum):
     RUNTIME = "Runtime"
     RUUTU = "Ruutu"
     RUV = "RUV"
+    SEVEN_ENTERTAINMENT_AMAZON_CHANNEL = "Seven Entertainment Amazon Channel"
     SF_ANYTIME = "SF Anytime"
     SFR_PLAY = "SFR Play"
     SHADOWZ = "Shadowz"
@@ -327,6 +337,7 @@ class ProviderName(Enum):
     SONY_PICTURES_AMAZON_CHANNEL = "Sony Pictures Amazon Channel"
     SONY_PICTURES_CORE_AMAZON_CHANNEL = "Sony Pictures Core Amazon Channel"
     SOONER = "Sooner"
+    SOONER_AMAZON_CHANNEL = "Sooner Amazon Channel"
     SPECTRUM_ON_DEMAND = "Spectrum On Demand"
     STAN = "Stan"
     STARZ = "Starz"
@@ -370,6 +381,7 @@ class ProviderName(Enum):
     TOD_TV = "TOD TV"
     TRIART_PLAY = "TriArt Play"
     TUBI_TV = "Tubi TV"
+    TURK_ON_VIDEO_AMAZON_CHANNEL = "Turk On Video Amazon Channel"
     TV_2 = "TV 2"
     TV_2_PLAY = "TV 2 Play"
     TV_PLUS = "TV+"
@@ -401,6 +413,7 @@ class ProviderName(Enum):
     VIU = "Viu"
     WATCHA = "Watcha"
     WAVVE = "wavve"
+    WILD_WEST_AMAZON_CHANNEL = "Wild West Amazon Channel"
     WONDER_PROJECT_AMAZON_CHANNEL = "Wonder Project Amazon Channel"
     WOW = "WOW"
     WOW_FICTION_AMAZON_CHANNEL = "Wow Fiction Amazon Channel"
@@ -430,21 +443,25 @@ class Provider:
         ProviderName.ACONTRA_PLUS.value: {"acontra plus", "acontra+"},
         ProviderName.ACONTRA_PLUS_AMAZON_CHANNEL.value: {
             "acontra plus amazon channel",
-            "acontra+ amazon channel",
             "acontra plus amazon channels",
+            "acontra+ amazon channel",
             "acontra+ amazon channels",
         },
         ProviderName.ACORNTV.value: {"acorntv", "acorn tv"},
         ProviderName.ACORNTV_AMAZON_CHANNEL.value: {
             "acorntv amazon channel",
-            "acorn tv amazon channel",
             "acorntv amazon channels",
+            "acorn tv amazon channel",
             "acorn tv amazon channels",
         },
         ProviderName.ACORNTV_APPLE_TV.value: {"acorn tv apple tv", "acorntv apple tv"},
         ProviderName.ACTION_MAX_AMAZON_CHANNEL.value: {
             "action max amazon channel",
             "action max amazon channels",
+        },
+        ProviderName.ADRENALIN_AMAZON_CHANNEL.value: {
+            "adrenalin amazon channel",
+            "adrenalin amazon channels",
         },
         ProviderName.ADRENALINA_PURA_AMAZON_CHANNEL.value: {
             "adrenalina pura amazon channel",
@@ -457,6 +474,12 @@ class Provider:
         ProviderName.ALLESKINO_AMAZON_CHANNEL.value: {
             "alleskino amazon channel",
             "alleskino amazon channels",
+        },
+        ProviderName.AMASIA_PLUS_AMAZON_CHANNEL.value: {
+            "amasia+ amazon channel",
+            "amasia+ amazon channels",
+            "amasia plus amazon channel",
+            "amasia plus amazon channels",
         },
         ProviderName.AMAZON_PRIME_VIDEO.value: {
             "amazon video",
@@ -472,20 +495,20 @@ class Provider:
         ProviderName.AMC_PLUS.value: {"amc+"},
         ProviderName.AMC_PLUS_AMAZON_CHANNEL.value: {
             "amc+ amazon channel",
-            "amc plus amazon channel",
             "amc+ amazon channels",
+            "amc plus amazon channel",
             "amc plus amazon channels",
         },
         ProviderName.AMC_PLUS_APPLE_TV_CHANNEL.value: {
             "amc plus apple tv channel",
-            "amc+ apple tv channel",
             "amc plus apple tv channels",
+            "amc+ apple tv channel",
             "amc+ apple tv channels",
         },
         ProviderName.AMC_PLUS_ROKU_PREMIUM_CHANNEL.value: {
             "amc+ roku premium channel",
-            "amc plus roku premium channel",
             "amc+ roku premium channels",
+            "amc plus roku premium channel",
             "amc plus roku premium channels",
         },
         ProviderName.APPLE_TV.value: {"apple tv", "apple tv store", "appletv", "appletv store", "apple tvstore"},
@@ -505,8 +528,8 @@ class Provider:
         },
         ProviderName.ARD_PLUS_APPLE_TV_CHANNEL.value: {
             "ard plus apple tv channel",
-            "ard+ apple tv channel",
             "ard plus apple tv channels",
+            "ard+ apple tv channel",
             "ard+ apple tv channels",
         },
         ProviderName.AQUARIUS_AMAZON_CHANNEL.value: {
@@ -535,18 +558,26 @@ class Provider:
         ProviderName.ARTHOUSE_CNMA_AMAZON_CHANNEL.value: {
             "arthouse cnma amazon channel",
             "arthouse cnma amazon channels",
+            "arthousecnma amazon channel",
+            "arthousecnma amazon channels",
         },
-        ProviderName.ASIANCRUSH.value: {"asiancrush"},
-        ProviderName.ATRES_PLAYER.value: {"atres player"},
+        ProviderName.ASIANCRUSH.value: {"asiancrush", "asian crush"},
+        ProviderName.ATRES_PLAYER.value: {"atres player", "atresplayer"},
         ProviderName.AXN_BLACK_AMAZON_CHANNEL.value: {"axn black amazon channel", "axn black amazon channels"},
         ProviderName.AXN_WHITE_AMAZON_CHANNEL.value: {"axn white amazon channel", "axn white amazon channels"},
-        ProviderName.A_AND_E.value: {"a&e"},
+        ProviderName.A_AND_E.value: {"a&e", "a and e"},
+        ProviderName.BATTLEZONE_AMAZON_CHANNEL.value: {
+            "battlezone amazon channel",
+            "battlezone amazon channels",
+            "battle zone amazon channel",
+            "battle zone amazon channels",
+        },
         ProviderName.BBC_AMERICA.value: {"bbc america"},
         ProviderName.BBC_IPLAYER.value: {"bbc iplayer"},
         ProviderName.BBOX_VOD.value: {"bbox vod", "bbox"},
         ProviderName.BEAMAFILM.value: {"beamafilm"},
         ProviderName.BELAS_ARTES_A_LA_CARTE.value: {"belas artes à la carte", "belas artes a la carte"},
-        ProviderName.BE_TV_GO.value: {"be tv go"},
+        ProviderName.BE_TV_GO.value: {"be tv go", "betv go"},
         ProviderName.BFI_PLAYER.value: {"bfi player"},
         ProviderName.BFI_PLAYER_AMAZON_CHANNEL.value: {
             "bfi player amazon channel",
@@ -562,13 +593,13 @@ class Provider:
             "bloody movies amazon channel",
             "bloody movies amazon channels",
         },
-        ProviderName.BLUE_TV.value: {"blue tv"},
+        ProviderName.BLUE_TV.value: {"blue tv", "bluetv"},
         ProviderName.BOOH_AMAZON_CHANNEL.value: {"booh amazon channel", "booh amazon channels"},
         ProviderName.BOX_BRAZIL_PLAY_AMAZON_CHANNEL.value: {
             "box brazil play amazon channel",
             "box brazil play amazon channels",
         },
-        ProviderName.BROADWAYHD.value: {"broadwayhd"},
+        ProviderName.BROADWAYHD.value: {"broadwayhd", "broadway hd"},
         ProviderName.BRITBOX.value: {"britbox", "brit box"},
         ProviderName.BRITBOX_AMAZON_CHANNEL.value: {
             "britbox amazon channel",
@@ -579,13 +610,15 @@ class Provider:
         ProviderName.BRITBOX_APPLE_TV_CHANNEL.value: {
             "britbox apple tv channel",
             "britbox apple tv channels",
+            "brit box apple tv channel",
+            "brit box apple tv channels",
         },
         ProviderName.BYUTV.value: {"byutv", "byu tv"},
         ProviderName.CANAL_PLUS.value: {"canal+", "canal plus"},
-        ProviderName.CANAL_VOD.value: {"canal vod"},
+        ProviderName.CANAL_VOD.value: {"canal vod", "canalvod"},
         ProviderName.CATCHPLAY.value: {"catchplay"},
         ProviderName.CDA_PREMIUM.value: {"cda premium"},
-        ProviderName.CG_TV_STREAMING.value: {"cg tv streaming"},
+        ProviderName.CG_TV_STREAMING.value: {"cg tv streaming", "cgtv streaming"},
         ProviderName.CHAI_FLICKS.value: {"chai flicks"},
         ProviderName.CHANNEL_4_PLUS.value: {"channel 4 plus", "channel 4+"},
         ProviderName.CHILI.value: {"chili"},
@@ -611,13 +644,15 @@ class Provider:
         ProviderName.CINE_PLUS_OCS_AMAZON_CHANNEL.value: {
             "cine+ ocs amazon channel",
             "cine+ ocs amazon channels",
+            "cine plus ocs amazon channel",
+            "cine plus ocs amazon channels",
         },
         ProviderName.CINOBO.value: {"cinobo"},
         ProviderName.CINU.value: {"cinu"},
-        ProviderName.CLARO_TV_PLUS.value: {"claro tv+"},
+        ProviderName.CLARO_TV_PLUS.value: {"claro tv+", "claro tv plus"},
         ProviderName.CLARO_VIDEO.value: {"claro video"},
         ProviderName.CLUB_ILLICO.value: {"club illico", "illico+", "illico plus"},
-        ProviderName.COSMOGO.value: {"cosmogo"},
+        ProviderName.COSMOGO.value: {"cosmogo", "cosmo go"},
         ProviderName.CRAVE.value: {"crave"},
         ProviderName.CRAVE_AMAZON_CHANNEL.value: {
             "crave amazon channel",
@@ -660,6 +695,12 @@ class Provider:
         ProviderName.DIAMOND_FILMS_AMAZON_CHANNEL.value: {
             "diamond films amazon channel",
             "diamond films amazon channels",
+        },
+        ProviderName.DISASTER_X_AMAZON_CHANNEL.value: {
+            "disaster x amazon channel",
+            "disaster x amazon channels",
+            "disasterx amazon channel",
+            "disasterx amazon channels",
         },
         ProviderName.DISCOVERY_PLUS.value: {"discovery +", "discovery+", "discovery plus"},
         ProviderName.DISCOVERY_PLUS_AMAZON_CHANNEL.value: {
@@ -732,6 +773,10 @@ class Provider:
         },
         ProviderName.FILMO.value: {"filmo"},
         ProviderName.FILMOTEKET.value: {"filmoteket"},
+        ProviderName.FILMPALAST_AMAZON_CHANNEL.value: {
+            "filmpalast amazon channel",
+            "filmpalast amazon channels",
+        },
         ProviderName.FILMSTRIBEN.value: {"filmstriben"},
         ProviderName.FILMTASTIC.value: {"filmtastic"},
         ProviderName.FILMTASTIC_AMAZON_CHANNEL.value: {
@@ -761,6 +806,10 @@ class Provider:
         },
         ProviderName.FOUND_TV.value: {"found tv", "foundtv"},
         ProviderName.FOXTEL_NOW.value: {"foxtel now", "foxtelnow"},
+        ProviderName.FRANATIC_AMAZON_CHANNEL.value: {
+            "franatic amazon channel",
+            "franatic amazon channels",
+        },
         ProviderName.FREEFORM.value: {"freeform", "free form"},
         ProviderName.FREE_MOVIES_PLUS.value: {"free movies plus", "free movies+"},
         ProviderName.FREENET_MEINVOD.value: {"freenet meinvod"},
@@ -930,12 +979,22 @@ class Provider:
             "looke amazon channel",
             "looke amazon channels",
         },
+        ProviderName.LOVE_AND_PASSION_AMAZON_CHANNEL.value: {
+            "love and passion amazon channel",
+            "love and passion amazon channels",
+            "love & passion amazon channel",
+            "love & passion amazon channels",
+        },
         ProviderName.LOVE_NATURE_AMAZON_CHANNEL.value: {
             "love nature amazon channel",
             "love nature amazon channels",
         },
         ProviderName.LRT_EPIKA.value: {"lrt epika", "lrtepika"},
         ProviderName.LTV_ONE.value: {"ltv1", "ltv 1", "ltv one", "ltvone"},
+        ProviderName.MADE_IN_EUROPE_AMAZON_CHANNEL.value: {
+            "made in europe amazon channel",
+            "made in europe amazon channels",
+        },
         ProviderName.MAGELLAN_TV.value: {"magellan tv", "magellantv"},
         ProviderName.MAGENTA_TV.value: {"magenta tv", "magentatv"},
         ProviderName.MAGENTA_TV_PLUS.value: {
@@ -1085,6 +1144,10 @@ class Provider:
         ProviderName.PREMIERE_MAX.value: {"premiere max"},
         ProviderName.PREMIERY_CANAL_PLUS.value: {"premiery canal+", "premiery canal plus"},
         ProviderName.PRIMA_PLUS.value: {"prima plus", "prima+"},
+        ProviderName.PROSIEBEN_FUN_AMAZON_CHANNEL.value: {
+            "prosieben fun amazon channel",
+            "prosieben fun amazon channels",
+        },
         ProviderName.PURE_FLIX.value: {"pureflix", "pure flix"},
         ProviderName.QUEENS_CLUB.value: {"queens club"},
         ProviderName.QUEENS_CLUB_AMAZON_CHANNEL.value: {
@@ -1115,6 +1178,10 @@ class Provider:
         ProviderName.RUNTIME.value: {"runtime"},
         ProviderName.RUUTU.value: {"ruutu"},
         ProviderName.RUV.value: {"ruv"},
+        ProviderName.SEVEN_ENTERTAINMENT_AMAZON_CHANNEL.value: {
+            "seven entertainment amazon channel",
+            "seven entertainment amazon channels",
+        },
         ProviderName.SF_ANYTIME.value: {"sf anytime"},
         ProviderName.SFR_PLAY.value: {"sfr play"},
         ProviderName.SHADOWZ.value: {"shadowz"},
@@ -1146,6 +1213,10 @@ class Provider:
             "sonypictures core amazon channels",
         },
         ProviderName.SOONER.value: {"sooner"},
+        ProviderName.SOONER_AMAZON_CHANNEL.value: {
+            "sooner amazon channel",
+            "sooner amazon channels",
+        },
         ProviderName.SPECTRUM_ON_DEMAND.value: {"spectrum on demand"},
         ProviderName.STAN.value: {"stan"},
         ProviderName.STARZ.value: {"starz"},
@@ -1243,6 +1314,10 @@ class Provider:
         ProviderName.TOD_TV.value: {"tod tv"},
         ProviderName.TRIART_PLAY.value: {"triart play"},
         ProviderName.TUBI_TV.value: {"tubi tv", "tubitv", "tubi"},
+        ProviderName.TURK_ON_VIDEO_AMAZON_CHANNEL.value: {
+            "turk on video amazon channel",
+            "turk on video amazon channels",
+        },
         ProviderName.TV_2.value: {"tv 2"},
         ProviderName.TV_2_PLAY.value: {"tv 2 play", "tv2 play"},
         ProviderName.TV_PLUS.value: {"tv+", "tvplus"},
@@ -1287,6 +1362,12 @@ class Provider:
         ProviderName.VIU.value: {"viu"},
         ProviderName.WATCHA.value: {"watcha"},
         ProviderName.WAVVE.value: {"wavve"},
+        ProviderName.WILD_WEST_AMAZON_CHANNEL.value: {
+            "wild west amazon channel",
+            "wild west amazon channels",
+            "wild west amzon channel",
+            "wild west amzon channels",
+        },
         ProviderName.WONDER_PROJECT_AMAZON_CHANNEL.value: {
             "wonder project amazon channel",
             "wonderproject amazon channel",
