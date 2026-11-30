@@ -80,6 +80,7 @@ class ProviderName(Enum):
     CHILI = "CHILI"
     CINDIE_AMAZON_CHANNEL = "Cindie Amazon Channel"
     CINEASTERNA = "Cineasterna"
+    CINEMA_OF_HEARTS_AMAZON_CHANNEL = "Cinema of Hearts Amazon Channel"
     CINEMAS_A_LA_DEMANDE = "Cinemas a la Demande"
     CINEMAX_AMAZON_CHANNEL = "Cinemax Amazon Channel"
     CINEMAX_APPLE_TV_CHANNEL = "Cinemax Apple TV Channel"
@@ -127,6 +128,7 @@ class ProviderName(Enum):
     FAR_EAST_AMAZON_CHANNEL = "Far East Amazon Channel"
     FAWESOME = "Fawesome"
     FETCH_TV = "Fetch TV"
+    FILM_TOTAL_AMAZON_CHANNEL = "Film Total Amazon Channel"
     FILMBOX_PLUS = "FilmBox+"
     FILMELIER_PLUS_AMAZON_CHANNEL = "Filmelier Plus Amazon Channel"
     FILMIN = "Filmin"
@@ -136,6 +138,7 @@ class ProviderName(Enum):
     FILMOTEKET = "Filmoteket"
     FILMSTRIBEN = "Filmstriben"
     FILMTASTIC = "Filmtastic"
+    FILMTASTIC_AMAZON_CHANNEL = "Filmtastic Amazon Channel"
     FILMZIE = "Filmzie"
     FLIXFLING = "FlixFling"
     FLIXHOUSE = "FlixHouse"
@@ -248,6 +251,7 @@ class ProviderName(Enum):
     NETFLIX = "Netflix"
     NETMOVIES = "NetMovies"
     NETZKINO = "Netzkino"
+    NETZKINO_SELECT_AMAZON_CHANNEL = "Netzkino Select Amazon Channel"
     NIGHT_FLIGHT_PLUS = "Night Flight Plus"
     NORDISK_FILM_PLUS = "Nordisk Film+"
     NOW_TV = "Now TV"
@@ -332,7 +336,9 @@ class ProviderName(Enum):
     STINGRAY_AMAZON_CHANNEL = "Stingray Amazon Channel"
     STRIM = "Strim"
     STUDIOCANAL_PRESENTS_AMAZON_CHANNEL = "Studiocanal Presents Amazon Channel"
+    STUDIOCANAL_PRESENTS_ALLSTARS_AMAZON_CHANNEL = "Studiocanal Presents ALLSTARS Amazon Channel"
     STUDIOCANAL_PRESENTS_APPLE_TV_CHANNEL = "STUDIOCANAL PRESENTS Apple TV Channel"
+    STUDIOCANAL_PRESENTS_MOVIECULT_AMAZON_CHANNEL = "Studiocanal Presents MOVIECULT Amazon Channel"
     SUNDANCE_NOW = "Sundance Now"
     SUNDANCE_NOW_AMAZON_CHANNEL = "Sundance Now Amazon Channel"
     SUNDANCE_NOW_APPLE_TV_CHANNEL = "Sundance Now Apple TV Channel"
@@ -355,6 +361,7 @@ class ProviderName(Enum):
     THE_ROKU_CHANNEL = "The Roku Channel"
     THREECAT = "3Cat"
     THREENOW = "ThreeNow"
+    THRILLBOX_AMAZON_CHANNEL = "Thrillbox Amazon Channel"
     TIMVISION = "Timvision"
     TIVIFY = "Tivify"
     TNT = "TNT"
@@ -586,6 +593,10 @@ class Provider:
             "cindie amazon channels",
         },
         ProviderName.CINEASTERNA.value: {"cineasterna"},
+        ProviderName.CINEMA_OF_HEARTS_AMAZON_CHANNEL.value: {
+            "cinema of hearts amazon channel",
+            "cinema of hearts amazon channels",
+        },
         ProviderName.CINEMAS_A_LA_DEMANDE.value: {"cinemas a la demande", "cinemas à la demande"},
         ProviderName.CINEMAX_AMAZON_CHANNEL.value: {
             "cinemax amazon channel",
@@ -699,6 +710,12 @@ class Provider:
         },
         ProviderName.FAWESOME.value: {"fawesome", "fawesome tv"},
         ProviderName.FETCH_TV.value: {"fetch tv", "fetchtv"},
+        ProviderName.FILM_TOTAL_AMAZON_CHANNEL.value: {
+            "film total amazon channel",
+            "film total amazon channels",
+            "filmtotal amazon channel",
+            "filmtotal amazon channels",
+        },
         ProviderName.FILMBOX_PLUS.value: {"filmbox+", "film box+", "filmbox plus", "filmboxplus", "film box plus"},
         ProviderName.FILMELIER_PLUS_AMAZON_CHANNEL.value: {
             "filmelier plus amazon channel",
@@ -716,6 +733,10 @@ class Provider:
         ProviderName.FILMOTEKET.value: {"filmoteket"},
         ProviderName.FILMSTRIBEN.value: {"filmstriben"},
         ProviderName.FILMTASTIC.value: {"filmtastic"},
+        ProviderName.FILMTASTIC_AMAZON_CHANNEL.value: {
+            "filmtastic amazon channel",
+            "filmtastic amazon channels",
+        },
         ProviderName.FILMZIE.value: {"filmzie"},
         ProviderName.FLIXFLING.value: {"flixfling"},
         ProviderName.FLIXHOUSE.value: {"flixhouse"},
@@ -994,6 +1015,10 @@ class Provider:
         ProviderName.NETFLIX.value: {"netflix", "netflix standard with ads", "netflix kids"},
         ProviderName.NETMOVIES.value: {"netmovies", "net movies"},
         ProviderName.NETZKINO.value: {"netzkino"},
+        ProviderName.NETZKINO_SELECT_AMAZON_CHANNEL.value: {
+            "netzkino select amazon channel",
+            "netzkino select amazon channels",
+        },
         ProviderName.NIGHT_FLIGHT_PLUS.value: {"night flight plus", "night flight+"},
         ProviderName.NORDISK_FILM_PLUS.value: {"nordisk film+", "nordisk film plus"},
         ProviderName.NOW_TV.value: {"now tv"},
@@ -1141,9 +1166,23 @@ class Provider:
             "studio canal presents amazon channel",
             "studio canal presents amazon channels",
         },
+        ProviderName.STUDIOCANAL_PRESENTS_ALLSTARS_AMAZON_CHANNEL.value: {
+            "studiocanal presents allstars amazon channel",
+            "studiocanal presents allstars amazon channels",
+            "studio canal presents allstars amazon channel",
+            "studio canal presents allstars amazon channels",
+        },
         ProviderName.STUDIOCANAL_PRESENTS_APPLE_TV_CHANNEL.value: {
             "studiocanal presents apple tv channel",
             "studiocanal presents apple tv channels",
+            "studio canal presents apple tv channel",
+            "studio canal presents apple tv channels",
+        },
+        ProviderName.STUDIOCANAL_PRESENTS_MOVIECULT_AMAZON_CHANNEL.value: {
+            "studiocanal presents moviecult amazon channel",
+            "studiocanal presents moviecult amazon channels",
+            "studio canal presents moviecult amazon channel",
+            "studio canal presents moviecult amazon channels",
         },
         ProviderName.SUNDANCE_NOW.value: {"sundance now"},
         ProviderName.SUNDANCE_NOW_AMAZON_CHANNEL.value: {
@@ -1154,7 +1193,7 @@ class Provider:
             "sundance now apple tv channel",
             "sundance now apple tv channels",
         },
-        ProviderName.SUN_NXT.value: {"sun nxt"},
+        ProviderName.SUN_NXT.value: {"sun nxt", "sunnxt"},
         ProviderName.SUPERFRESH_AMAZON_CHANNEL.value: {
             "superfresh amazon channel",
             "superfresh amazon channels",
@@ -1184,6 +1223,12 @@ class Provider:
         ProviderName.THE_ROKU_CHANNEL.value: {"the roku channel"},
         ProviderName.THREECAT.value: {"3cat", "threecat", "three cat", "3 cat"},
         ProviderName.THREENOW.value: {"threenow", "3now", "three now"},
+        ProviderName.THRILLBOX_AMAZON_CHANNEL.value: {
+            "thrillbox amazon channel",
+            "thrillbox amazon channels",
+            "thrill box amazon channel",
+            "thrill box amazon channels",
+        },
         ProviderName.TIMVISION.value: {"timvision"},
         ProviderName.TIVIFY.value: {"tivify"},
         ProviderName.TNT.value: {"tnt"},
