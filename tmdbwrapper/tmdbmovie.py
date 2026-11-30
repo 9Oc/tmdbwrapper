@@ -239,6 +239,7 @@ class ProviderName(Enum):
     MOLOTOV_TV = "Molotov TV"
     MONOMAX = "Monomax"
     MORE_TV = "More TV"
+    MOVIEDOME_PLUS_AMAZON_CHANNEL = "Moviedome Plus Amazon Channel"
     MOVIESPHERE_PLUS_AMAZON_CHANNEL = "MovieSphere+ Amazon Channel"
     MOVISTARTV = "MovistarTV"
     MOVISTAR_PLUS = "Movistar Plus+"
@@ -979,6 +980,12 @@ class Provider:
         ProviderName.MOLOTOV_TV.value: {"molotov tv", "molotovtv", "molotov.tv"},
         ProviderName.MONOMAX.value: {"monomax", "mono max"},
         ProviderName.MORE_TV.value: {"more tv", "moretv"},
+        ProviderName.MOVIEDOME_PLUS_AMAZON_CHANNEL.value: {
+            "moviedome plus amazon channel",
+            "moviedome plus amazon channels",
+            "moviedome+ amazon channel",
+            "moviedome+ amazon channels",
+        },
         ProviderName.MOVIESPHERE_PLUS_AMAZON_CHANNEL.value: {
             "moviesphere+ amazon channel",
             "moviesphere+ amazon channels",
