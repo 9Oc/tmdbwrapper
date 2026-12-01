@@ -2,6 +2,7 @@ import asyncio
 import json
 import re
 from collections.abc import Collection
+from datetime import date, timedelta
 from json import JSONDecodeError
 from re import Match
 from typing import Self
@@ -24,11 +25,13 @@ _COLLAPSE_WHITESPACE_RE = re.compile(r"\s+")
 
 
 class TMDBClient:
-    def __init__(self, api_key: str, proxy: str | None = None) -> None:
+    def __init__(self, api_key: str, proxy: str | None = None, concurrent_requests: int = 10) -> None:
         self.api_key = api_key
         self.proxy = proxy
         self._client: AsyncClient | None = None
         self._loop: asyncio.AbstractEventLoop | None = None
+        self._semaphore: asyncio.Semaphore = None
+        self.concurrent_requests = concurrent_requests
 
     @property
     def client(self) -> AsyncClient:
@@ -50,6 +53,12 @@ class TMDBClient:
                 _registered_loops.add(loop)
 
         return self._client
+
+    @property
+    def semaphore(self) -> asyncio.Semaphore:
+        if self._semaphore is None:
+            self._semaphore = asyncio.Semaphore(self.concurrent_requests)
+        return self._semaphore
 
     async def close(self) -> None:
         """Close async resources held by the TMDB Client."""
@@ -93,6 +102,10 @@ class TMDBClient:
                 return json.loads(match.group(1))
             return None
 
+    async def _fetch_limited(self, url: str, params: dict) -> dict | None:
+        async with self.semaphore:
+            return await self._fetch(url, params)
+
     async def search(self, query: str, year: int | None = None, region: str | None = None) -> list[TMDBMovie]:
         """
         Search the TMDB search endpoint with a query.
@@ -122,11 +135,8 @@ class TMDBClient:
         if not results:
             return []
 
-        # limit concurrency to avoid rate limiting
-        sem = asyncio.Semaphore(5)
-
         async def sem_get_movie(movie_id: str) -> TMDBMovie | None:
-            async with sem:
+            async with self.semaphore:
                 return await self.get_movie(movie_id)
 
         # create tasks only for results that have an id
@@ -687,6 +697,199 @@ class TMDBClient:
         if not data:
             return []
         return self._parse_providers(data)
+
+    async def get_ids_for_provider(
+        self,
+        provider_name: ProviderName,
+        region: str | None = None,
+        *monetization_types: str,
+    ) -> list[str]:
+        """
+        Get TMDB movie IDs available on the given provider
+        in the specified region.
+
+        Args:
+            provider_name (ProviderName): The watch provider.
+            region (str): ISO 3166-1 alpha-2 region code.
+            *monetization_types (str): Availability types:
+                flatrate, free, ads, rent, buy.
+                If omitted, all monetization types are included.
+
+        Returns:
+            list[str]: Unique TMDB movie IDs available on
+                the specified provider.
+
+        Raises:
+            ValueError: If a region or monetization type is invalid.
+            RuntimeError: If the catalogue cannot be fully retrieved.
+            httpx.HTTPStatusError: If a TMDB API request fails.
+        """
+        if region is None:
+            regions = await self.get_provider_regions(provider_name)
+            movie_ids: set[str] = set()
+
+            batch_size = 5
+
+            for i in range(0, len(regions), batch_size):
+                results = await asyncio.gather(
+                    *(
+                        self.get_ids_for_provider(
+                            provider_name,
+                            watch_region,
+                            *monetization_types,
+                        )
+                        for watch_region in regions[i : i + batch_size]
+                    )
+                )
+
+                for ids in results:
+                    movie_ids.update(ids)
+
+            return sorted(movie_ids, key=int)
+
+        region = region.strip().upper()
+
+        if not re.fullmatch(r"[A-Z]{2}", region):
+            raise ValueError(f"Invalid region: {region}")
+
+        valid_types = {"flatrate", "free", "ads", "rent", "buy"}
+        monetization_types = tuple(dict.fromkeys(t.strip().lower() for t in monetization_types))
+
+        invalid_types = set(monetization_types) - valid_types
+        if invalid_types:
+            raise ValueError(f"Invalid monetization types: {', '.join(sorted(invalid_types))}")
+
+        # retrieve all movie providers available in the region
+        providers_url = "https://api.themoviedb.org/3/watch/providers/movie"
+        data = await self._fetch(
+            providers_url,
+            {
+                "api_key": self.api_key,
+                "watch_region": region,
+            },
+        )
+
+        if data is None or "results" not in data:
+            raise RuntimeError("Failed to retrieve TMDB watch providers")
+
+        # resolve all provider IDs matching the canonical provider name
+        provider_ids: set[str] = set()
+
+        for provider in data["results"]:
+            provider: dict
+            name = provider.get("provider_name", "").strip()
+            provider_id = provider.get("provider_id")
+
+            if provider_id is None:
+                continue
+
+            canonical_name = Provider.normalize_name(name)
+
+            if canonical_name.lower() == provider_name.value.lower():
+                provider_ids.add(str(provider_id))
+
+        if not provider_ids:
+            return []
+
+        discover_url = "https://api.themoviedb.org/3/discover/movie"
+
+        params = {
+            "api_key": self.api_key,
+            "watch_region": region,
+            "with_watch_providers": "|".join(sorted(provider_ids)),
+            "sort_by": "primary_release_date.asc",
+        }
+
+        if monetization_types:
+            params["with_watch_monetization_types"] = "|".join(monetization_types)
+
+        async def fetch_page(query: dict, page: int) -> dict:
+            data = await self._fetch(
+                discover_url,
+                {**query, "page": page},
+            )
+
+            if data is None or "results" not in data:
+                raise RuntimeError(f"Failed to retrieve discover page {page}")
+
+            return data
+
+        async def fetch_ids(
+            query: dict,
+            start_date: date,
+            end_date: date,
+        ) -> set[str]:
+            first_page = await fetch_page(query, 1)
+            total_pages = first_page["total_pages"]
+            total_results = first_page["total_results"]
+
+            # TMDB limits discover queries to 500 pages.
+            # Recursively split oversized catalogues by release date.
+            if total_pages > 500 or total_results > 10_000:
+                if start_date >= end_date:
+                    raise RuntimeError("TMDB pagination limit exceeded for a single date")
+
+                midpoint = start_date + (end_date - start_date) // 2
+
+                left_query = {
+                    **query,
+                    "primary_release_date.gte": start_date.isoformat(),
+                    "primary_release_date.lte": midpoint.isoformat(),
+                }
+
+                right_start = midpoint + timedelta(days=1)
+
+                right_query = {
+                    **query,
+                    "primary_release_date.gte": right_start.isoformat(),
+                    "primary_release_date.lte": end_date.isoformat(),
+                }
+
+                left_ids, right_ids = await asyncio.gather(
+                    fetch_ids(left_query, start_date, midpoint),
+                    fetch_ids(right_query, right_start, end_date),
+                )
+                movie_ids = left_ids | right_ids
+
+            else:
+                movie_ids = {str(movie["id"]) for movie in first_page["results"]}
+                pages = await asyncio.gather(*(fetch_page(query, page) for page in range(2, total_pages + 1)))
+                for data in pages:
+                    movie_ids.update(str(movie["id"]) for movie in data["results"])
+
+            # Never silently return an incomplete catalogue
+            if len(movie_ids) != total_results:
+                raise RuntimeError(f"Expected {total_results} movie IDs, but retrieved {len(movie_ids)} unique IDs")
+
+            return movie_ids
+
+        movie_ids = await fetch_ids(
+            params,
+            date(1800, 1, 1),
+            date(2200, 12, 31),
+        )
+
+        return sorted(movie_ids, key=int)
+
+    async def get_provider_regions(self, provider_name: ProviderName) -> list[str]:
+        data: dict = await self._fetch_limited(
+            "https://api.themoviedb.org/3/watch/providers/movie",
+            {"api_key": self.api_key},
+        )
+
+        if data is None or "results" not in data:
+            raise RuntimeError("Failed to retrieve TMDB watch provider regions")
+
+        regions = set()
+        for provider in data["results"]:
+            provider: dict
+            name = (provider.get("provider_name") or "").strip()
+            canonical_name = Provider.normalize_name(name)
+
+            if canonical_name.lower() == provider_name.value.lower():
+                regions.update(provider["display_priorities"].keys())
+
+        return sorted(regions)
 
 
 async def _cleanup_clients() -> None:
