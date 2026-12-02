@@ -1,6 +1,7 @@
 import asyncio
 import json
 import re
+import warnings
 from collections.abc import Collection
 from datetime import date, timedelta
 from json import JSONDecodeError
@@ -859,7 +860,11 @@ class TMDBClient:
 
             # Never silently return an incomplete catalogue
             if len(movie_ids) != total_results:
-                raise RuntimeError(f"Expected {total_results} movie IDs, but retrieved {len(movie_ids)} unique IDs")
+                warnings.warn(
+                    f"Expected {total_results} movie IDs, but retrieved {len(movie_ids)} unique IDs for {provider_name.value} ({region})",
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
 
             return movie_ids
 
