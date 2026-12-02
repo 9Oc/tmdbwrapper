@@ -762,7 +762,7 @@ class TMDBClient:
 
         # retrieve all movie providers available in the region
         providers_url = "https://api.themoviedb.org/3/watch/providers/movie"
-        data = await self._fetch(
+        data = await self._fetch_limited(
             providers_url,
             {
                 "api_key": self.api_key,
@@ -805,7 +805,7 @@ class TMDBClient:
             params["with_watch_monetization_types"] = "|".join(monetization_types)
 
         async def fetch_page(query: dict, page: int) -> dict:
-            data = await self._fetch(
+            data = await self._fetch_limited(
                 discover_url,
                 {**query, "page": page},
             )
