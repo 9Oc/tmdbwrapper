@@ -758,7 +758,15 @@ class Provider:
             "filmtotal amazon channel",
             "filmtotal amazon channels",
         },
-        ProviderName.FILMBOX_PLUS.value: {"filmbox+", "film box+", "filmbox plus", "filmboxplus", "film box plus"},
+        ProviderName.FILMBOX_PLUS.value: {
+            "filmbox+",
+            "film box+",
+            "filmbox plus",
+            "filmboxplus",
+            "film box plus",
+            "filmbox+ stream",
+            "filmbox plus stream",
+        },
         ProviderName.FILMELIER_PLUS_AMAZON_CHANNEL.value: {
             "filmelier plus amazon channel",
             "filmelier plus amazon channels",
