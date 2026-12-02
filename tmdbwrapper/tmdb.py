@@ -79,33 +79,30 @@ class TMDBClient:
         await self.close()
 
     async def _fetch(self, url: str, params: dict, timeout: int = 15) -> dict | None:
-        response = await self.client.get(url, params=params, timeout=timeout)
-        try:
-            response.raise_for_status()
-            return response.json()
-        except HTTPStatusError as e:
-            if e.response.status_code == 404:
-                return None
-            raise
-        except JSONDecodeError:
-            text = response.text
-            if not text:
-                return None
-            if text.lstrip().startswith("{"):
-                try:
-                    return json.loads(text)
-                except JSONDecodeError:
-                    return None
-
-            # JSONP / Angular wrapper when tmdb api randomly returns javascript ????
-            match = re.search(r"\((\{.*\})\)\s*$", text, re.DOTALL)
-            if match:
-                return json.loads(match.group(1))
-            return None
-
-    async def _fetch_limited(self, url: str, params: dict) -> dict | None:
         async with self.semaphore:
-            return await self._fetch(url, params)
+            response = await self.client.get(url, params=params, timeout=timeout)
+            try:
+                response.raise_for_status()
+                return response.json()
+            except HTTPStatusError as e:
+                if e.response.status_code == 404:
+                    return None
+                raise
+            except JSONDecodeError:
+                text = response.text
+                if not text:
+                    return None
+                if text.lstrip().startswith("{"):
+                    try:
+                        return json.loads(text)
+                    except JSONDecodeError:
+                        return None
+
+                # JSONP / Angular wrapper when tmdb api randomly returns javascript ????
+                match = re.search(r"\((\{.*\})\)\s*$", text, re.DOTALL)
+                if match:
+                    return json.loads(match.group(1))
+                return None
 
     async def search(self, query: str, year: int | None = None, region: str | None = None) -> list[TMDBMovie]:
         """
@@ -762,7 +759,7 @@ class TMDBClient:
 
         # retrieve all movie providers available in the region
         providers_url = "https://api.themoviedb.org/3/watch/providers/movie"
-        data = await self._fetch_limited(
+        data = await self._fetch(
             providers_url,
             {
                 "api_key": self.api_key,
@@ -805,7 +802,7 @@ class TMDBClient:
             params["with_watch_monetization_types"] = "|".join(monetization_types)
 
         async def fetch_page(query: dict, page: int) -> dict:
-            data = await self._fetch_limited(
+            data = await self._fetch(
                 discover_url,
                 {**query, "page": page},
             )
@@ -816,50 +813,87 @@ class TMDBClient:
             return data
 
         async def fetch_ids(
-            query: dict,
-            start_date: date,
-            end_date: date,
+            start_date: date | None = None,
+            end_date: date | None = None,
         ) -> set[str]:
+            query = params.copy()
+
+            if start_date is not None and end_date is not None:
+                query["primary_release_date.gte"] = start_date.isoformat()
+                query["primary_release_date.lte"] = end_date.isoformat()
+
             first_page = await fetch_page(query, 1)
             total_pages = first_page["total_pages"]
             total_results = first_page["total_results"]
 
-            # TMDB limits discover queries to 500 pages.
-            # Recursively split oversized catalogues by release date.
+            if not total_results:
+                return set()
+
             if total_pages > 500 or total_results > 10_000:
-                if start_date >= end_date:
-                    raise RuntimeError("TMDB pagination limit exceeded for a single date")
+                print("  Pagination limit exceeded, splitting range...")
+                movie_ids: set[str] = set()
 
-                midpoint = start_date + (end_date - start_date) // 2
+                if start_date is None:
+                    # split large catalogues into sensible date ranges
+                    year_ranges = [
+                        (1800, 1849),
+                        (1850, 1899),
+                        (1900, 1949),
+                        (1950, 1999),
+                        (2000, 2009),
+                        (2010, 2019),
+                        (2020, 2029),
+                        (2030, 2099),
+                    ]
 
-                left_query = {
-                    **query,
-                    "primary_release_date.gte": start_date.isoformat(),
-                    "primary_release_date.lte": midpoint.isoformat(),
-                }
+                    for start_year, end_year in year_ranges:
+                        movie_ids.update(
+                            await fetch_ids(
+                                date(start_year, 1, 1),
+                                date(end_year, 12, 31),
+                            )
+                        )
 
-                right_start = midpoint + timedelta(days=1)
+                elif start_date.year < end_date.year:
+                    # Subdivide oversized ranges using calendar years.
+                    midpoint_year = (start_date.year + end_date.year) // 2
+                    midpoint = date(midpoint_year, 12, 31)
 
-                right_query = {
-                    **query,
-                    "primary_release_date.gte": right_start.isoformat(),
-                    "primary_release_date.lte": end_date.isoformat(),
-                }
+                    movie_ids.update(await fetch_ids(start_date, midpoint))
+                    movie_ids.update(
+                        await fetch_ids(
+                            midpoint + timedelta(days=1),
+                            end_date,
+                        )
+                    )
 
-                left_ids, right_ids = await asyncio.gather(
-                    fetch_ids(left_query, start_date, midpoint),
-                    fetch_ids(right_query, right_start, end_date),
-                )
-                movie_ids = left_ids | right_ids
+                elif start_date < end_date:
+                    # Fall back to splitting by day if a single year
+                    # somehow contains more than 10,000 movies.
+                    midpoint = start_date + (end_date - start_date) // 2
 
-            else:
-                movie_ids = {str(movie["id"]) for movie in first_page["results"]}
-                pages = await asyncio.gather(*(fetch_page(query, page) for page in range(2, total_pages + 1)))
-                for data in pages:
-                    movie_ids.update(str(movie["id"]) for movie in data["results"])
+                    movie_ids.update(await fetch_ids(start_date, midpoint))
+                    movie_ids.update(
+                        await fetch_ids(
+                            midpoint + timedelta(days=1),
+                            end_date,
+                        )
+                    )
 
-            # Never silently return an incomplete catalogue
-            if len(movie_ids) != total_results:
+                else:
+                    raise RuntimeError(f"TMDB pagination limit exceeded for {start_date}")
+
+                return movie_ids
+
+            movie_ids = {str(movie["id"]) for movie in first_page["results"]}
+
+            async with asyncio.TaskGroup() as group:
+                tasks = [group.create_task(fetch_page(query, page)) for page in range(2, total_pages + 1)]
+
+            for task in tasks:
+                movie_ids.update(str(movie["id"]) for movie in task.result()["results"])
+
+            if total_pages <= 500 and len(movie_ids) != total_results:
                 warnings.warn(
                     f"Expected {total_results} movie IDs, but retrieved {len(movie_ids)} unique IDs for {provider_name.value} ({region})",
                     RuntimeWarning,
@@ -868,16 +902,10 @@ class TMDBClient:
 
             return movie_ids
 
-        movie_ids = await fetch_ids(
-            params,
-            date(1800, 1, 1),
-            date(2200, 12, 31),
-        )
-
-        return sorted(movie_ids, key=int)
+        return sorted(await fetch_ids(), key=int)
 
     async def get_provider_regions(self, provider_name: ProviderName) -> list[str]:
-        data: dict = await self._fetch_limited(
+        data: dict = await self._fetch(
             "https://api.themoviedb.org/3/watch/providers/movie",
             {"api_key": self.api_key},
         )
