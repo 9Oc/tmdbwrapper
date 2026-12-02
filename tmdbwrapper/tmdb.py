@@ -830,7 +830,6 @@ class TMDBClient:
                 return set()
 
             if total_pages > 500 or total_results > 10_000:
-                print("  Pagination limit exceeded, splitting range...")
                 movie_ids: set[str] = set()
 
                 if start_date is None:
