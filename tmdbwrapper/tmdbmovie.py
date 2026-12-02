@@ -900,7 +900,7 @@ class Provider:
             "infinity selection amazon channels",
         },
         ProviderName.IQIYI.value: {"iqiyi"},
-        ProviderName.ITVX_PREMIUM.value: {"itvx premium"},
+        ProviderName.ITVX_PREMIUM.value: {"itvx premium", "itvx"},
         ProviderName.ITV_AMAZON_CHANNEL.value: {
             "itv amazon channel",
             "itv amazon channels",
