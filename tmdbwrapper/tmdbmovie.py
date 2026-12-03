@@ -69,6 +69,7 @@ class ProviderName(Enum):
     BOOH_AMAZON_CHANNEL = "Booh Amazon Channel"
     BOX_BRAZIL_PLAY_AMAZON_CHANNEL = "Box Brazil Play Amazon Channel"
     BROADWAYHD = "BroadwayHD"
+    BROADWAY_HD_AMAZON_CHANNEL = "Broadway HD Amazon Channel"
     BRITBOX = "BritBox"
     BRITBOX_AMAZON_CHANNEL = "BritBox Amazon Channel"
     BRITBOX_APPLE_TV_CHANNEL = "BritBox Apple TV Channel"
@@ -204,6 +205,7 @@ class ProviderName(Enum):
     JUSTWATCHTV = "JustWatchTV"
     JUSTWATCH_TV_PLUS = "JustWatch TV Plus"
     KANOPY = "Kanopy"
+    KINO_FILM_COLLECTION_AMAZON_CHANNEL = "Kino Film Collection Amazon Channel"
     KINO_ON_DEMAND = "Kino on Demand"
     KINOPOISK = "Kinopoisk"
     KIRJASTOKINO = "Kirjastokino"
@@ -246,6 +248,7 @@ class ProviderName(Enum):
     MIDNIGHT_PULP_AMAZON_CHANNEL = "Midnight Pulp Amazon Channel"
     MOLOTOV_TV = "Molotov TV"
     MONOMAX = "Monomax"
+    MONSTERS_AND_NIGHTMARES_AMAZON_CHANNEL = "Monsters and Nightmares Amazon Channel"
     MORE_TV = "More TV"
     MOVIEDOME_PLUS_AMAZON_CHANNEL = "Moviedome Plus Amazon Channel"
     MOVIESPHERE_PLUS_AMAZON_CHANNEL = "MovieSphere+ Amazon Channel"
@@ -315,6 +318,7 @@ class ProviderName(Enum):
     RUNTIME = "Runtime"
     RUUTU = "Ruutu"
     RUV = "RUV"
+    SCREAMBOX_AMAZON_CHANNEL = "Screambox Amazon Channel"
     SEVEN_ENTERTAINMENT_AMAZON_CHANNEL = "Seven Entertainment Amazon Channel"
     SF_ANYTIME = "SF Anytime"
     SFR_PLAY = "SFR Play"
@@ -397,6 +401,7 @@ class ProviderName(Enum):
     UNIVERSCINE = "Universcine"
     UPC_TV = "UPC TV"
     USA_NETWORK = "USA Network"
+    VEMOX_CINE_AMAZON_CHANNEL = "Vemox Cine Amazon Channel"
     VERLEIHSHOP = "Verleihshop"
     VI_MOVIES_AND_TV = "VI movies and tv"
     VIAPLAY = "Viaplay"
@@ -411,6 +416,7 @@ class ProviderName(Enum):
     VIX = "VIX"
     VIX_GRATIS_AMAZON_CHANNEL = "Vix Gratis Amazon Channel"
     VIU = "Viu"
+    WARRIORS_AND_GANGSTERS_AMAZON_CHANNEL = "Warriors and Gangsters Amazon Channel"
     WATCHA = "Watcha"
     WAVVE = "wavve"
     WILD_WEST_AMAZON_CHANNEL = "Wild West Amazon Channel"
@@ -600,6 +606,12 @@ class Provider:
             "box brazil play amazon channels",
         },
         ProviderName.BROADWAYHD.value: {"broadwayhd", "broadway hd"},
+        ProviderName.BROADWAY_HD_AMAZON_CHANNEL.value: {
+            "broadway hd amazon channel",
+            "broadway hd amazon channels",
+            "broadwayhd amazon channel",
+            "broadwayhd amazon channels",
+        },
         ProviderName.BRITBOX.value: {"britbox", "brit box"},
         ProviderName.BRITBOX_AMAZON_CHANNEL.value: {
             "britbox amazon channel",
@@ -947,6 +959,10 @@ class Provider:
             "just watch tv+",
         },
         ProviderName.KANOPY.value: {"kanopy"},
+        ProviderName.KINO_FILM_COLLECTION_AMAZON_CHANNEL.value: {
+            "kino film collection amazon channel",
+            "kino film collection amazon channels",
+        },
         ProviderName.KINO_ON_DEMAND.value: {"kino on demand"},
         ProviderName.KINOPOISK.value: {"kinopoisk"},
         ProviderName.KIRJASTOKINO.value: {"kirjastokino"},
@@ -1046,6 +1062,12 @@ class Provider:
         },
         ProviderName.MOLOTOV_TV.value: {"molotov tv", "molotovtv", "molotov.tv"},
         ProviderName.MONOMAX.value: {"monomax", "mono max"},
+        ProviderName.MONSTERS_AND_NIGHTMARES_AMAZON_CHANNEL.value: {
+            "monsters and nightmares amazon channel",
+            "monsters and nightmares amazon channels",
+            "monsters & nightmares amazon channel",
+            "monsters & nightmares amazon channels",
+        },
         ProviderName.MORE_TV.value: {"more tv", "moretv"},
         ProviderName.MOVIEDOME_PLUS_AMAZON_CHANNEL.value: {
             "moviedome plus amazon channel",
@@ -1186,6 +1208,12 @@ class Provider:
         ProviderName.RUNTIME.value: {"runtime"},
         ProviderName.RUUTU.value: {"ruutu"},
         ProviderName.RUV.value: {"ruv"},
+        ProviderName.SCREAMBOX_AMAZON_CHANNEL.value: {
+            "screambox amazon channel",
+            "screambox amazon channels",
+            "scream box amazon channel",
+            "scream box amazon channels",
+        },
         ProviderName.SEVEN_ENTERTAINMENT_AMAZON_CHANNEL.value: {
             "seven entertainment amazon channel",
             "seven entertainment amazon channels",
@@ -1346,6 +1374,12 @@ class Provider:
         ProviderName.UNIVERSCINE.value: {"universcine"},
         ProviderName.UPC_TV.value: {"upc tv"},
         ProviderName.USA_NETWORK.value: {"usa network"},
+        ProviderName.VEMOX_CINE_AMAZON_CHANNEL.value: {
+            "vemox cine amazon channel",
+            "vemox cine amazon channels",
+            "vemoxcine amazon channel",
+            "vemoxcine amazon channels",
+        },
         ProviderName.VERLEIHSHOP.value: {"verleihshop"},
         ProviderName.VI_MOVIES_AND_TV.value: {"vi movies and tv"},
         ProviderName.VIAPLAY.value: {"viaplay"},
@@ -1368,6 +1402,12 @@ class Provider:
             "vix gratis amazon channels",
         },
         ProviderName.VIU.value: {"viu"},
+        ProviderName.WARRIORS_AND_GANGSTERS_AMAZON_CHANNEL.value: {
+            "warriors and gangsters amazon channel",
+            "warriors and gangsters amazon channels",
+            "warriors & gangsters amazon channel",
+            "warriors & gangsters amazon channels",
+        },
         ProviderName.WATCHA.value: {"watcha"},
         ProviderName.WAVVE.value: {"wavve"},
         ProviderName.WILD_WEST_AMAZON_CHANNEL.value: {
