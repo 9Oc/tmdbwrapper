@@ -520,8 +520,10 @@ class Provider:
         ProviderName.APPLE_TV.value: {"apple tv", "apple tv store", "appletv", "appletv store", "apple tvstore"},
         ProviderName.APPLE_TV_AMAZON_CHANNEL.value: {
             "apple tv amazon channel",
-            "apple tv store amazon channel",
             "apple tv amazon channels",
+            "apple tv plus amazon channel",
+            "apple tv plus amazon channels",
+            "apple tv store amazon channel",
             "apple tv store amazon channels",
         },
         ProviderName.APPLE_TV_PLUS.value: {"apple tv+", "apple tv plus"},
