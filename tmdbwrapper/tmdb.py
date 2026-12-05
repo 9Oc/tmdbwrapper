@@ -1,7 +1,6 @@
 import asyncio
 import json
 import re
-import warnings
 from collections.abc import Collection
 from datetime import date, timedelta
 from json import JSONDecodeError
@@ -12,7 +11,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 import asyncio_atexit
 import requests
 from bs4 import BeautifulSoup
-from httpx import AsyncClient, HTTPStatusError
+from httpx import AsyncClient, HTTPStatusError, RequestError
 from rich import print
 from simplejustwatchapi.justwatch import details, search
 from simplejustwatchapi.tuples import MediaEntry, Offer
@@ -712,194 +711,207 @@ class TMDBClient:
             *monetization_types (str): Availability types:
                 flatrate, free, ads, rent, buy.
                 If omitted, all monetization types are included.
-
         Returns:
             list[str]: Unique TMDB movie IDs available on
                 the specified provider.
-
         Raises:
             ValueError: If a region or monetization type is invalid.
             RuntimeError: If the catalogue cannot be fully retrieved.
+            TypeError: If the response from TMDB is not valid JSON.
             httpx.HTTPStatusError: If a TMDB API request fails.
         """
+
         if region is None:
             regions = await self.get_provider_regions(provider_name)
             movie_ids: set[str] = set()
-
-            batch_size = 5
-
-            for i in range(0, len(regions), batch_size):
+            for i in range(0, len(regions), 5):
                 results = await asyncio.gather(
-                    *(
-                        self.get_ids_for_provider(
-                            provider_name,
-                            watch_region,
-                            *monetization_types,
-                        )
-                        for watch_region in regions[i : i + batch_size]
-                    )
+                    *(self.get_ids_for_provider(provider_name, watch_region, *monetization_types) for watch_region in regions[i : i + 5])
                 )
-
                 for ids in results:
                     movie_ids.update(ids)
-
             return sorted(movie_ids, key=int)
 
         region = region.strip().upper()
-
         if not re.fullmatch(r"[A-Z]{2}", region):
             raise ValueError(f"Invalid region: {region}")
-
         valid_types = {"flatrate", "free", "ads", "rent", "buy"}
         monetization_types = tuple(dict.fromkeys(t.strip().lower() for t in monetization_types))
-
         invalid_types = set(monetization_types) - valid_types
         if invalid_types:
             raise ValueError(f"Invalid monetization types: {', '.join(sorted(invalid_types))}")
 
-        # retrieve all movie providers available in the region
-        providers_url = "https://api.themoviedb.org/3/watch/providers/movie"
         data = await self._fetch(
-            providers_url,
-            {
-                "api_key": self.api_key,
-                "watch_region": region,
-            },
+            "https://api.themoviedb.org/3/watch/providers/movie",
+            {"api_key": self.api_key, "watch_region": region},
         )
-
-        if data is None or "results" not in data:
-            raise RuntimeError("Failed to retrieve TMDB watch providers")
-
-        # resolve all provider IDs matching the canonical provider name
-        provider_ids: set[str] = set()
-
-        for provider in data["results"]:
-            provider: dict
-            name = provider.get("provider_name", "").strip()
-            provider_id = provider.get("provider_id")
-
-            if provider_id is None:
-                continue
-
-            canonical_name = Provider.normalize_name(name)
-
-            if canonical_name.lower() == provider_name.value.lower():
-                provider_ids.add(str(provider_id))
-
+        if data is None or not isinstance(data.get("results"), list):
+            raise RuntimeError(f"Failed to retrieve watch providers for {region}")
+        provider_ids = {
+            str(p["provider_id"])
+            for p in data["results"]
+            if p.get("provider_id") is not None
+            and Provider.normalize_name((p.get("provider_name") or "").strip()).lower() == provider_name.value.lower()
+        }
         if not provider_ids:
             return []
 
         discover_url = "https://api.themoviedb.org/3/discover/movie"
-
         params = {
             "api_key": self.api_key,
             "watch_region": region,
             "with_watch_providers": "|".join(sorted(provider_ids)),
-            "sort_by": "primary_release_date.asc",
         }
-
         if monetization_types:
             params["with_watch_monetization_types"] = "|".join(monetization_types)
 
-        async def fetch_page(query: dict, page: int) -> dict:
-            data = await self._fetch(
-                discover_url,
-                {**query, "page": page},
+        max_pages = 500
+        max_results = 10_000
+        sort_orders = ("original_title.asc", "primary_release_date.asc", "original_title.desc")
+        year_ranges = (
+            (1800, 1849),
+            (1850, 1899),
+            (1900, 1949),
+            (1950, 1999),
+            (2000, 2009),
+            (2010, 2019),
+            (2020, 2029),
+            (2030, 2099),
+        )
+
+        def label(query: dict) -> str:
+            return (
+                f"{provider_name.value} ({region}), "
+                f"{query.get('primary_release_date.gte', 'ANY')}.."
+                f"{query.get('primary_release_date.lte', 'ANY')}, {query['sort_by']}"
             )
 
-            if data is None or "results" not in data:
-                raise RuntimeError(f"Failed to retrieve discover page {page}")
+        async def fetch_page(query: dict, page: int) -> dict:
+            """Retry an individual failed page instead of restarting the region."""
+            for attempt in range(3):
+                delay = 2**attempt
+                try:
+                    response = await self._fetch(discover_url, {**query, "page": page})
+                    if not isinstance(response, dict):
+                        raise TypeError("missing or invalid JSON response")
+                    if response.get("page") != page:
+                        raise RuntimeError(f"response page was {response.get('page')!r}")
+                    for field in ("total_pages", "total_results"):
+                        if type(response.get(field)) is not int or response[field] < 0:
+                            raise RuntimeError(f"invalid {field}: {response.get(field)!r}")
+                    rows = response.get("results")
+                    if not isinstance(rows, list) or any(
+                        not isinstance(row, dict) or type(row.get("id")) is not int or row["id"] <= 0 for row in rows
+                    ):
+                        raise RuntimeError("invalid results or movie ID")
+                    return response
+                except HTTPStatusError as exc:
+                    status = exc.response.status_code
+                    if status != 429 and not 500 <= status < 600:
+                        raise RuntimeError(f"{label(query)}: page {page} returned HTTP {status}") from exc
+                    if attempt == 2:
+                        raise RuntimeError(f"{label(query)}: page {page} returned HTTP {status}") from exc
+                    retry_after = exc.response.headers.get("Retry-After", "")
+                    if retry_after.isdigit():
+                        delay = max(delay, int(retry_after))
+                except (RequestError, RuntimeError) as exc:
+                    if attempt == 2:
+                        raise RuntimeError(f"{label(query)}: page {page} failed: {type(exc).__name__}: {exc}") from exc
+                await asyncio.sleep(delay)
+            raise AssertionError("unreachable")
 
-            return data
-
-        async def fetch_ids(
-            start_date: date | None = None,
-            end_date: date | None = None,
-        ) -> set[str]:
-            query = params.copy()
-
-            if start_date is not None and end_date is not None:
-                query["primary_release_date.gte"] = start_date.isoformat()
-                query["primary_release_date.lte"] = end_date.isoformat()
-
-            first_page = await fetch_page(query, 1)
-            total_pages = first_page["total_pages"]
-            total_results = first_page["total_results"]
-
-            if not total_results:
-                return set()
-
-            if total_pages > 500 or total_results > 10_000:
-                movie_ids: set[str] = set()
-
-                if start_date is None:
-                    # split large catalogues into sensible date ranges
-                    year_ranges = [
-                        (1800, 1849),
-                        (1850, 1899),
-                        (1900, 1949),
-                        (1950, 1999),
-                        (2000, 2009),
-                        (2010, 2019),
-                        (2020, 2029),
-                        (2030, 2099),
-                    ]
-
-                    for start_year, end_year in year_ranges:
-                        movie_ids.update(
-                            await fetch_ids(
-                                date(start_year, 1, 1),
-                                date(end_year, 12, 31),
-                            )
-                        )
-
-                elif start_date.year < end_date.year:
-                    # Subdivide oversized ranges using calendar years.
-                    midpoint_year = (start_date.year + end_date.year) // 2
-                    midpoint = date(midpoint_year, 12, 31)
-
-                    movie_ids.update(await fetch_ids(start_date, midpoint))
-                    movie_ids.update(
-                        await fetch_ids(
-                            midpoint + timedelta(days=1),
-                            end_date,
-                        )
-                    )
-
-                elif start_date < end_date:
-                    # Fall back to splitting by day if a single year
-                    # somehow contains more than 10,000 movies.
-                    midpoint = start_date + (end_date - start_date) // 2
-
-                    movie_ids.update(await fetch_ids(start_date, midpoint))
-                    movie_ids.update(
-                        await fetch_ids(
-                            midpoint + timedelta(days=1),
-                            end_date,
-                        )
-                    )
-
+        async def split_range(start: date | None, end: date | None, expected: int) -> set[str]:
+            if start is None:
+                ranges = [(date(a, 1, 1), date(b, 12, 31)) for a, b in year_ranges]
+            elif start < end:
+                if start.year < end.year:
+                    midpoint = date((start.year + end.year) // 2, 12, 31)
                 else:
-                    raise RuntimeError(f"TMDB pagination limit exceeded for {start_date}")
+                    midpoint = start + (end - start) // 2
+                ranges = [(start, midpoint), (midpoint + timedelta(days=1), end)]
+            else:
+                raise RuntimeError(f"Cannot subdivide {provider_name.value} ({region}) on {start}")
 
-                return movie_ids
+            movie_ids: set[str] = set()
+            for a, b in ranges:
+                child_ids = await fetch_ids(a, b)
+                overlap = movie_ids & child_ids
+                if overlap:
+                    raise RuntimeError(f"{provider_name.value} ({region}): {len(overlap)} IDs occur in disjoint date ranges")
+                movie_ids.update(child_ids)
 
-            movie_ids = {str(movie["id"]) for movie in first_page["results"]}
-
-            async with asyncio.TaskGroup() as group:
-                tasks = [group.create_task(fetch_page(query, page)) for page in range(2, total_pages + 1)]
-
-            for task in tasks:
-                movie_ids.update(str(movie["id"]) for movie in task.result()["results"])
-
-            if total_pages <= 500 and len(movie_ids) != total_results:
-                warnings.warn(
-                    f"Expected {total_results} movie IDs, but retrieved {len(movie_ids)} unique IDs for {provider_name.value} ({region})",
-                    RuntimeWarning,
-                    stacklevel=2,
+            # TMDB has been observed reporting 20,001 for oversized queries.
+            # Treat that specific value as a possible lower-bound sentinel.
+            # All other reported counts must reconcile exactly.
+            if (expected == 20_001 and len(movie_ids) < expected) or (expected != 20_001 and len(movie_ids) != expected):
+                raise RuntimeError(
+                    f"{provider_name.value} ({region}), {start}..{end}: "
+                    f"parent reported {expected}, date partitions returned {len(movie_ids)}; "
+                    "catalogue changed or date filters excluded movies"
                 )
-
             return movie_ids
+
+        async def fetch_ids(start: date | None = None, end: date | None = None) -> set[str]:
+            base_query = params.copy()
+            if start is not None and end is not None:
+                base_query["primary_release_date.gte"] = start.isoformat()
+                base_query["primary_release_date.lte"] = end.isoformat()
+
+            failures: list[str] = []
+            expected = 0
+            for sort_by in sort_orders:
+                query = {**base_query, "sort_by": sort_by}
+                first = await fetch_page(query, 1)
+                pages, expected = first["total_pages"], first["total_results"]
+                if pages > max_pages or expected > max_results:
+                    return await split_range(start, end, expected)
+
+                if pages in (0, 1) and expected == 0 and not first["results"]:
+                    return set()
+                if pages == 0 or expected == 0:
+                    failures.append(f"{label(query)}: inconsistent first-page metadata")
+                    continue
+
+                async with asyncio.TaskGroup() as group:
+                    tasks = [group.create_task(fetch_page(query, p)) for p in range(2, pages + 1)]
+                responses = [first, *(task.result() for task in tasks)]
+
+                ids: set[str] = set()
+                raw_count = 0
+                duplicate_pages: list[int] = []
+                empty_pages: list[int] = []
+                changed_pages: list[int] = []
+                for response in responses:
+                    page_ids = [str(row["id"]) for row in response["results"]]
+                    page_set = set(page_ids)
+                    raw_count += len(page_ids)
+                    if len(page_set) != len(page_ids) or ids & page_set:
+                        duplicate_pages.append(response["page"])
+                    if not page_ids and expected:
+                        empty_pages.append(response["page"])
+                    if (response["total_pages"], response["total_results"]) != (pages, expected):
+                        changed_pages.append(response["page"])
+                    ids.update(page_set)
+
+                if len(ids) == raw_count == expected and not duplicate_pages and not empty_pages and not changed_pages:
+                    return ids
+
+                failures.append(
+                    f"{label(query)}: expected={expected}, raw={raw_count}, unique={len(ids)}, "
+                    f"duplicates={raw_count - len(ids)}, duplicate_pages={duplicate_pages[:15]}, "
+                    f"empty_pages={empty_pages[:15]}, changed_metadata_pages={changed_pages[:15]}"
+                )
+                # Discard this inconsistent snapshot. Never union different sorts to force a count match.
+
+            # A smaller date range may avoid unstable pagination boundaries.
+            # Avoid date filtering on an unbounded query that already fits the API limit:
+            # it could exclude movies without a primary release date.
+            if start is not None and start < end:
+                try:
+                    return await split_range(start, end, expected)
+                except RuntimeError as exc:
+                    failures.append(str(exc))
+            raise RuntimeError("Could not retrieve a consistent TMDB catalogue:\n" + "\n".join(failures))
 
         return sorted(await fetch_ids(), key=int)
 
