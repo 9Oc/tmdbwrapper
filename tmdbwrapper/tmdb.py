@@ -4,7 +4,6 @@ import re
 from collections.abc import Collection
 from datetime import date, timedelta
 from json import JSONDecodeError
-from re import Match
 from typing import Self
 from urllib.parse import parse_qs, unquote, urlparse
 
@@ -489,43 +488,85 @@ class TMDBClient:
         Returns:
             str | None: The JustWatch node ID if found, otherwise None.
         """
-        path: str = urlparse(justwatch_url).path
-        path = re.escape(path).replace("/", r"\\u002F")  # e.g. /ph/movie/spider-man-homecoming
+        path = unquote(urlparse(justwatch_url).path)
         soup = BeautifulSoup(justwatch_html, "lxml")
+
         script = soup.find("script", id="__NUXT_DATA__")
         if script:
             blob_text: str = script.string or script.get_text()
+
+            # Flattened Nuxt/Apollo state with integer references.
+            try:
+                data = json.loads(blob_text)
+            except JSONDecodeError:
+                data = None
+
+            if isinstance(data, list):
+
+                def resolve(index: int) -> object:
+                    if type(index) is int and 0 <= index < len(data):
+                        return data[index]
+                    return None
+
+                for entry in data:
+                    if not isinstance(entry, dict):
+                        continue
+
+                    if "fullPath" not in entry or "node" not in entry:
+                        continue
+
+                    full_path = resolve(entry["fullPath"])
+                    if not isinstance(full_path, str) or unquote(full_path) != path:
+                        continue
+
+                    node = resolve(entry["node"])
+                    if not isinstance(node, dict):
+                        continue
+
+                    ref = resolve(node.get("__ref"))
+                    if isinstance(ref, str) and ref.startswith(("Movie:", "Show:")):
+                        return ref.split(":", 1)[1]
+
+            # Older Nuxt layout with serialized GraphQL cache keys.
+            escaped_path = re.escape(path).replace("/", r"\\u002F")
             pattern = re.compile(
-                r'urlV2\(\{\\"fullPath\\":\\"' + path + r'\\"(?:,\\"site\\":\\"\w+\\")?\}\).*?'
+                r'urlV2\(\{\\"fullPath\\":\\"' + escaped_path + r'\\"(?:,\\"site\\":\\"\w+\\")?\}\).*?'
                 r'node\(\{\\"id\\":\\"([^"\\]+)\\"\}\)',
                 re.DOTALL,
             )
-            match: Match[str] | None = pattern.search(blob_text)
+            match = pattern.search(blob_text)
             if match:
                 return match.group(1)
 
-        apollo_text: str | None = None
+        # Legacy Apollo state.
         for script in soup.find_all("script"):
             text = script.string or script.get_text()
-            if text and "__APOLLO_STATE__" in text:
-                apollo_text = text
-                break
+            if not text or "window.__APOLLO_STATE__=" not in text:
+                continue
 
-        if apollo_text:
             try:
-                apollo_state = json.loads(apollo_text.split("window.__APOLLO_STATE__=", 1)[1].rstrip(";"))
-                query_key = f'urlV2({{"fullPath":"{path}","site":"www"}})'
+                apollo_state, _ = json.JSONDecoder().raw_decode(text.split("window.__APOLLO_STATE__=", 1)[1].lstrip())
+                query_key = (
+                    "urlV2("
+                    + json.dumps(
+                        {"fullPath": path, "site": "www"},
+                        ensure_ascii=False,
+                        separators=(",", ":"),
+                    )
+                    + ")"
+                )
                 url_ref = apollo_state["ROOT_QUERY"][query_key]["id"]
                 movie_ref = apollo_state[url_ref]["node"]["id"]
                 return apollo_state[movie_ref]["id"]
-            except Exception:  # noqa: S110
-                pass  # ignore parsing errors
-            # fallback to regex
+            except (ValueError, KeyError, TypeError):
+                pass
+
+            # Legacy Apollo regex fallback.
             pattern = re.compile(
-                r'"fullPath":"' + path + r'".*?"node":\{"type":"id","generated":false,"id":"(?:Movie|Show):([^"]+)"',
+                r'"fullPath":"' + re.escape(path) + r'".*?"node":\{"type":"id","generated":false,"id":"(?:Movie|Show):([^"]+)"',
                 re.DOTALL,
             )
-            match = pattern.search(apollo_text)
+            match = pattern.search(text)
             if match:
                 return match.group(1)
 
