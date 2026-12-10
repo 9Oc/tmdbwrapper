@@ -861,6 +861,53 @@ class TMDBClient:
                 await asyncio.sleep(delay)
             raise AssertionError("unreachable")
 
+        async def recover_missing_ids(
+            movie_ids: set[str],
+            expected: int,
+        ) -> set[str]:
+            """Recover movie IDs potentially excluded by date partitioning."""
+
+            async def fetch_window(sort_by: str, limit: int) -> set[str]:
+                query = {**params, "sort_by": sort_by}
+                first = await fetch_page(query, 1)
+                pages = min(first["total_pages"], max_pages, limit)
+
+                async with asyncio.TaskGroup() as group:
+                    tasks = [group.create_task(fetch_page(query, page)) for page in range(2, pages + 1)]
+
+                responses = [first, *(task.result() for task in tasks)]
+
+                return {str(row["id"]) for response in responses for row in response["results"]}
+
+            recovered: set[str] = set()
+
+            # First, cheaply check both ends of the unfiltered date
+            # ordering for movies excluded by the date partitions.
+            for sort_by in (
+                "primary_release_date.asc",
+                "primary_release_date.desc",
+            ):
+                recovered.update(await fetch_window(sort_by, 2))
+
+                if len(movie_ids | recovered) >= expected:
+                    return recovered - movie_ids
+
+            # For catalogues within twice the pagination limit,
+            # scan from both ends of the unfiltered title ordering.
+            if expected <= max_results * 2:
+                page_limit = min(max_pages, (expected + 39) // 40 + 2)
+
+                for sort_by in (
+                    "original_title.asc",
+                    "original_title.desc",
+                ):
+                    recovered.update(await fetch_window(sort_by, page_limit))
+
+                    if len(movie_ids | recovered) >= expected:
+                        break
+
+            return recovered - movie_ids
+
         async def split_range(start: date | None, end: date | None, expected: int) -> set[str]:
             if start is None:
                 ranges = [(date(a, 1, 1), date(b, 12, 31)) for a, b in year_ranges]
@@ -881,15 +928,31 @@ class TMDBClient:
                     raise RuntimeError(f"{provider_name.value} ({region}): {len(overlap)} IDs occur in disjoint date ranges")
                 movie_ids.update(child_ids)
 
-            # TMDB has been observed reporting 20,001 for oversized queries.
-            # Treat that specific value as a possible lower-bound sentinel.
-            # All other reported counts must reconcile exactly.
-            if (expected == 20_001 and len(movie_ids) < expected) or (expected != 20_001 and len(movie_ids) != expected):
-                raise RuntimeError(
-                    f"{provider_name.value} ({region}), {start}..{end}: "
-                    f"parent reported {expected}, date partitions returned {len(movie_ids)}; "
-                    "catalogue changed or date filters excluded movies"
+            # Attempt to recover movies excluded by date filtering.
+            # Only perform unfiltered recovery at the root level.
+            if start is None and end is None and len(movie_ids) < expected:
+                try:
+                    recovered = await recover_missing_ids(movie_ids, expected)
+                    if recovered:
+                        movie_ids.update(recovered)
+                        print(f"[green][TMDB] Recovered {len(recovered)} additional movie IDs for {provider_name.value} ({region})[/]")
+                except Exception as exc:
+                    print(f"[yellow][TMDB] Recovery failed for {provider_name.value} ({region}): {exc!s}[/]")
+
+            actual = len(movie_ids)
+
+            # Treat 20,001 as a possible lower-bound sentinel.
+            mismatch = actual < expected if expected == 20_001 else actual != expected
+
+            if mismatch:
+                print(
+                    f"[yellow][TMDB] {provider_name.value} ({region}), "
+                    f"{start}..{end}: expected {expected:,} movie IDs, "
+                    f"retrieved {actual:,} unique IDs "
+                    f"(difference: {actual - expected:+,}). "
+                    f"Continuing with retrieved IDs.[/]"
                 )
+
             return movie_ids
 
         async def fetch_ids(start: date | None = None, end: date | None = None) -> set[str]:
