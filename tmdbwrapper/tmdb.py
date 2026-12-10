@@ -935,7 +935,6 @@ class TMDBClient:
                     recovered = await recover_missing_ids(movie_ids, expected)
                     if recovered:
                         movie_ids.update(recovered)
-                        print(f"[green][TMDB] Recovered {len(recovered)} additional movie IDs for {provider_name.value} ({region})[/]")
                 except Exception as exc:
                     print(f"[yellow][TMDB] Recovery failed for {provider_name.value} ({region}): {exc!s}[/]")
 
