@@ -962,6 +962,8 @@ class TMDBClient:
 
             failures: list[str] = []
             expected = 0
+            max_count_discrepancy = 3
+            shortfall_candidates: list[tuple[int, set[str]]] = []
             for sort_by in sort_orders:
                 query = {**base_query, "sort_by": sort_by}
                 first = await fetch_page(query, 1)
@@ -996,8 +998,14 @@ class TMDBClient:
                         changed_pages.append(response["page"])
                     ids.update(page_set)
 
-                if len(ids) == raw_count == expected and not duplicate_pages and not empty_pages and not changed_pages:
-                    return ids
+                clean_snapshot = len(ids) == raw_count and not duplicate_pages and not empty_pages and not changed_pages
+
+                if clean_snapshot:
+                    if len(ids) == expected:
+                        return ids
+
+                    if 0 < expected - len(ids) <= max_count_discrepancy:
+                        shortfall_candidates.append((expected, ids.copy()))
 
                 failures.append(
                     f"{label(query)}: expected={expected}, raw={raw_count}, unique={len(ids)}, "
@@ -1005,6 +1013,15 @@ class TMDBClient:
                     f"empty_pages={empty_pages[:15]}, changed_metadata_pages={changed_pages[:15]}"
                 )
                 # Discard this inconsistent snapshot. Never union different sorts to force a count match.
+
+            # Accept a small count discrepancy only when every sorting
+            # method independently returned the same clean set of IDs
+            # and reported the same expected count.
+            if len(shortfall_candidates) == len(sort_orders):
+                candidate_expected, candidate_ids = shortfall_candidates[0]
+
+                if all(count == candidate_expected and ids == candidate_ids for count, ids in shortfall_candidates):
+                    return candidate_ids
 
             # A smaller date range may avoid unstable pagination boundaries.
             # Avoid date filtering on an unbounded query that already fits the API limit:
