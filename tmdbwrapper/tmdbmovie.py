@@ -1582,7 +1582,7 @@ class TMDBMovie:
         return [
             cast_member["name"].strip()
             for cast_member in self.credits
-            if cast_member["role"] in ("Director", "Co-Director") and cast_member.get("name")
+            if cast_member["role"] in ("Director", "Co-Director", "Stage Director") and cast_member.get("name")
         ]
 
     def get_actors(self) -> list[str]:
