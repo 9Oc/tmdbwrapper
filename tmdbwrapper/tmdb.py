@@ -895,10 +895,11 @@ class TMDBClient:
             actual = len(movie_ids)
             # Preserve the existing possible lower-bound convention for oversized totals.
             if actual != expected and not (expected == 20_001 and actual > expected):
-                print(
-                    f"[yellow][TMDB] {label(query)}: parent reported {expected:,}, "
-                    f"partitions returned {actual:,} unique IDs. Completeness unverified.[/]"
-                )
+                # print(
+                #    f"[yellow][TMDB] {label(query)}: parent reported {expected:,}, "
+                #    f"partitions returned {actual:,} unique IDs. Completeness unverified.[/]"
+                # )
+                pass
             return movie_ids
 
         async def fetch_ids(base_query: dict) -> set[str]:
