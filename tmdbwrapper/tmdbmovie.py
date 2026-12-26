@@ -81,6 +81,7 @@ class ProviderName(Enum):
     CG_TV_STREAMING = "CG TV STREAMING"
     CHAI_FLICKS = "Chai Flicks"
     CHANNEL_4_PLUS = "Channel 4 Plus"
+    CHANNEL_K_AMAZON_CHANNEL = "Channel K Amazon Channel"
     CHILI = "CHILI"
     CINDIE_AMAZON_CHANNEL = "Cindie Amazon Channel"
     CINEASTERNA = "Cineasterna"
@@ -165,6 +166,7 @@ class ProviderName(Enum):
     GALACTIC_STREAM_AMAZON_CHANNEL = "Galactic Stream Amazon Channel"
     GLOBOPLAY = "Globoplay"
     GO3 = "Go3"
+    GOLDMINES_PLAY_AMAZON_CHANNEL = "Goldmines Play Amazon Channel"
     GOOGLE_PLAY_MOVIES = "Google Play Movies"
     GUIDEDOC = "GuideDoc"
     HALLMARK_PLUS_AMAZON_CHANNEL = "Hallmark+ Amazon Channel"
@@ -193,6 +195,7 @@ class ProviderName(Enum):
     ICITOUTV = "iciTouTV"
     IFLIX = "iflix"
     INDIEFLIX = "IndieFlix"
+    INFINITY_PLUS_PLAN_FAMILIAR_AMAZON_CHANNEL = "Infinity+ plan familiar Amazon Channel"
     INFINITY_SELECTION_AMAZON_CHANNEL = "Infinity Selection Amazon Channel"
     IQIYI = "iQIYI"
     ITUNES = "iTunes"
@@ -333,6 +336,7 @@ class ProviderName(Enum):
     SHUDDER_APPLE_TV_CHANNEL = "Shudder Apple TV Channel"
     SKY = "Sky"
     SKYSHOWTIME = "SkyShowtime"
+    SKYSHOWTIME_AMAZON_CHANNEL = "Sky Showtime Amazon Channel"
     SKY_GO = "Sky Go"
     SKY_STORE = "Sky Store"
     SKY_X = "Sky X"
@@ -344,6 +348,7 @@ class ProviderName(Enum):
     SOONER = "Sooner"
     SOONER_AMAZON_CHANNEL = "Sooner Amazon Channel"
     SPECTRUM_ON_DEMAND = "Spectrum On Demand"
+    STACKTV_AMAZON_CHANNEL = "StackTV Amazon Channel"
     STAN = "Stan"
     STARZ = "Starz"
     STARZPLAY = "STARZPLAY"
@@ -636,6 +641,10 @@ class Provider:
         ProviderName.CG_TV_STREAMING.value: {"cg tv streaming", "cgtv streaming"},
         ProviderName.CHAI_FLICKS.value: {"chai flicks"},
         ProviderName.CHANNEL_4_PLUS.value: {"channel 4 plus", "channel 4+"},
+        ProviderName.CHANNEL_K_AMAZON_CHANNEL.value: {
+            "channel k amazon channel",
+            "channel k amazon channels",
+        },
         ProviderName.CHILI.value: {"chili"},
         ProviderName.CINDIE_AMAZON_CHANNEL.value: {
             "cindie amazon channel",
@@ -848,6 +857,10 @@ class Provider:
         },
         ProviderName.GLOBOPLAY.value: {"globoplay", "globo play"},
         ProviderName.GO3.value: {"go3", "go 3"},
+        ProviderName.GOLDMINES_PLAY_AMAZON_CHANNEL.value: {
+            "goldmines play amazon channel",
+            "goldmines play amazon channels",
+        },
         ProviderName.GOOGLE_PLAY_MOVIES.value: {"google play movies"},
         ProviderName.GUIDEDOC.value: {"guidedoc", "guide doc"},
         ProviderName.HALLMARK_PLUS_AMAZON_CHANNEL.value: {
@@ -922,6 +935,12 @@ class Provider:
         ProviderName.ICITOUTV.value: {"icitoutv"},
         ProviderName.IFLIX.value: {"iflix"},
         ProviderName.INDIEFLIX.value: {"indieflix"},
+        ProviderName.INFINITY_PLUS_PLAN_FAMILIAR_AMAZON_CHANNEL.value: {
+            "infinity+ plan familiar amazon channel",
+            "infinity+ plan familiar amazon channels",
+            "infinity plus plan familiar amazon channel",
+            "infinity plus plan familiar amazon channels",
+        },
         ProviderName.INFINITY_SELECTION_AMAZON_CHANNEL.value: {
             "infinity selection amazon channel",
             "infinity selection amazon channels",
@@ -1237,6 +1256,12 @@ class Provider:
         ProviderName.SHUDDER_APPLE_TV_CHANNEL.value: {"shudder apple tv channel", "shudder apple tv channels"},
         ProviderName.SKY.value: {"sky"},
         ProviderName.SKYSHOWTIME.value: {"skyshowtime"},
+        ProviderName.SKYSHOWTIME_AMAZON_CHANNEL.value: {
+            "skyshowtime amazon channel",
+            "skyshowtime amazon channels",
+            "sky showtime amazon channel",
+            "sky showtime amazon channels",
+        },
         ProviderName.SKY_GO.value: {"sky go"},
         ProviderName.SKY_STORE.value: {"sky store"},
         ProviderName.SKY_X.value: {"sky x"},
@@ -1261,6 +1286,12 @@ class Provider:
             "sooner amazon channels",
         },
         ProviderName.SPECTRUM_ON_DEMAND.value: {"spectrum on demand"},
+        ProviderName.STACKTV_AMAZON_CHANNEL.value: {
+            "stacktv amazon channel",
+            "stacktv amazon channels",
+            "stack tv amazon channel",
+            "stack tv amazon channels",
+        },
         ProviderName.STAN.value: {"stan"},
         ProviderName.STARZ.value: {"starz"},
         ProviderName.STARZPLAY.value: {"starzplay"},
