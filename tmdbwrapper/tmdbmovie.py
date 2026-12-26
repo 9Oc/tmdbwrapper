@@ -158,6 +158,7 @@ class ProviderName(Enum):
     FOXTEL_NOW = "Foxtel Now"
     FRANATIC_AMAZON_CHANNEL = "Franatic Amazon Channel"
     FRANCE_CHANNEL_AMAZON_CHANNEL = "France Channel Amazon Channel"
+    FRANCE_TV_AMAZON_CHANNEL = "France TV Amazon Channel"
     FREEFORM = "Freeform"
     FREE_MOVIES_PLUS = "Free Movies Plus"
     FREENET_MEINVOD = "Freenet meinVOD"
@@ -845,6 +846,12 @@ class Provider:
         ProviderName.FRANCE_CHANNEL_AMAZON_CHANNEL.value: {
             "france channel amazon channel",
             "france channel amazon channels",
+        },
+        ProviderName.FRANCE_TV_AMAZON_CHANNEL.value: {
+            "france tv amazon channel",
+            "france tv amazon channels",
+            "francetv amazon channel",
+            "francetv amazon channels",
         },
         ProviderName.FREEFORM.value: {"freeform", "free form"},
         ProviderName.FREE_MOVIES_PLUS.value: {"free movies plus", "free movies+"},
