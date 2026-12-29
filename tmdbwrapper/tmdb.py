@@ -468,6 +468,8 @@ class TMDBClient:
         links = soup.find_all("a", href=True)
         for link in links:
             link_title = link.get("title", "").strip()
+            if not link_title:
+                link_title = link.get("aria-label", "").strip()
             if not link_title.endswith(provider_map[provider_name]):
                 continue
             href = link["href"]
