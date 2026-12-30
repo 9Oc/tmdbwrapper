@@ -323,6 +323,7 @@ class ProviderName(Enum):
     RUNTIME = "Runtime"
     RUUTU = "Ruutu"
     RUV = "RUV"
+    SBS_ON_DEMAND = "SBS On Demand"
     SCREAMBOX_AMAZON_CHANNEL = "Screambox Amazon Channel"
     SEVEN_ENTERTAINMENT_AMAZON_CHANNEL = "Seven Entertainment Amazon Channel"
     SF_ANYTIME = "SF Anytime"
@@ -1241,6 +1242,7 @@ class Provider:
         ProviderName.RUNTIME.value: {"runtime"},
         ProviderName.RUUTU.value: {"ruutu"},
         ProviderName.RUV.value: {"ruv"},
+        ProviderName.SBS_ON_DEMAND.value: {"sbs on demand"},
         ProviderName.SCREAMBOX_AMAZON_CHANNEL.value: {
             "screambox amazon channel",
             "screambox amazon channels",
