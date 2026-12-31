@@ -1153,6 +1153,10 @@ class Provider:
             "moviedome+ amazon channels",
         },
         ProviderName.MOVIESPHERE_PLUS_AMAZON_CHANNEL.value: {
+            "moviesphere+",
+            "movie sphere+",
+            "moviesphere plus",
+            "movie sphere plus",
             "moviesphere+ amazon channel",
             "moviesphere+ amazon channels",
             "movie sphere+ amazon channel",
