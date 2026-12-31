@@ -1155,8 +1155,12 @@ class Provider:
         ProviderName.MOVIESPHERE_PLUS_AMAZON_CHANNEL.value: {
             "moviesphere+ amazon channel",
             "moviesphere+ amazon channels",
+            "movie sphere+ amazon channel",
+            "movie sphere+ amazon channels",
             "moviesphere plus amazon channel",
             "moviesphere plus amazon channels",
+            "movie sphere plus amazon channel",
+            "movie sphere plus amazon channels",
         },
         ProviderName.MOVISTARTV.value: {"movistartv", "movistar tv"},
         ProviderName.MOVISTAR_PLUS.value: {
