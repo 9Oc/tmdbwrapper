@@ -49,6 +49,7 @@ class ProviderName(Enum):
     ARTHOUSE_CNMA_AMAZON_CHANNEL = "Arthouse CNMA Amazon Channel"
     ASIANCRUSH = "AsianCrush"
     ATRES_PLAYER = "Atres Player"
+    ATRES_PLAYER_AMAZON_CHANNEL = "Atresplayer Amazon Channel"
     AXN_BLACK_AMAZON_CHANNEL = "AXN Black Amazon Channel"
     AXN_WHITE_AMAZON_CHANNEL = "AXN White Amazon Channel"
     A_AND_E = "A&E"
@@ -63,6 +64,7 @@ class ProviderName(Enum):
     BFI_PLAYER_AMAZON_CHANNEL = "BFI Player Amazon Channel"
     BFI_PLAYER_APPLE_TV_CHANNEL = "BFI Player Apple TV Channel"
     BINGE = "BINGE"
+    BINGE_AMAZON_CHANNEL = "Binge Amazon Channel"
     BLOCKBUSTER = "Blockbuster"
     BLOODY_MOVIES_AMAZON_CHANNEL = "Bloody Movies Amazon Channel"
     BLUE_TV = "blue TV"
@@ -78,10 +80,12 @@ class ProviderName(Enum):
     CANAL_VOD = "Canal VOD"
     CATCHPLAY = "Catchplay"
     CDA_PREMIUM = "CDA Premium"
+    CG_COLLECTION_AMAZON_CHANNEL = "CG Collection Amazon channel"
     CG_TV_STREAMING = "CG TV STREAMING"
     CHAI_FLICKS = "Chai Flicks"
     CHANNEL_4_PLUS = "Channel 4 Plus"
     CHANNEL_K_AMAZON_CHANNEL = "Channel K Amazon Channel"
+    CHAUPAL_AMAZON_CHANNEL = "Chaupal Amazon Channel"
     CHILI = "CHILI"
     CINDIE_AMAZON_CHANNEL = "Cindie Amazon Channel"
     CINEASTERNA = "Cineasterna"
@@ -198,6 +202,7 @@ class ProviderName(Enum):
     INDIEFLIX = "IndieFlix"
     INFINITY_PLUS_PLAN_FAMILIAR_AMAZON_CHANNEL = "Infinity+ plan familiar Amazon Channel"
     INFINITY_SELECTION_AMAZON_CHANNEL = "Infinity Selection Amazon Channel"
+    INSOMNIA_AMAZON_CHANNEL = "Insomnia Amazon Channel"
     IQIYI = "iQIYI"
     ITUNES = "iTunes"
     ITVX_PREMIUM = "ITVX Premium"
@@ -237,6 +242,7 @@ class ProviderName(Enum):
     MAGELLAN_TV = "Magellan TV"
     MAGENTA_TV = "MagentaTV"
     MAGENTA_TV_PLUS = "Magenta TV+"
+    MANORAMAMAX_AMAZON_CHANNEL = "ManoramaMAX Amazon Channel"
     MAXDOME_STORE = "maxdome Store"
     MEDIAKLIKK = "MediaKlikk"
     MEDIASET_INFINITY = "Mediaset Infinity"
@@ -344,6 +350,7 @@ class ProviderName(Enum):
     SKY_X = "Sky X"
     SLING_TV_ORANGE_AND_BLUE = "Sling TV Orange and Blue"
     SONY_LIV = "Sony Liv"
+    SONY_LIV_AMAZON_CHANNEL = "Sonyliv Amazon Channel"
     SONY_ONE_AMAZON_CHANNEL = "Sony One Amazon Channel"
     SONY_PICTURES_AMAZON_CHANNEL = "Sony Pictures Amazon Channel"
     SONY_PICTURES_CORE_AMAZON_CHANNEL = "Sony Pictures Core Amazon Channel"
@@ -367,6 +374,7 @@ class ProviderName(Enum):
     SUNDANCE_NOW_AMAZON_CHANNEL = "Sundance Now Amazon Channel"
     SUNDANCE_NOW_APPLE_TV_CHANNEL = "Sundance Now Apple TV Channel"
     SUN_NXT = "Sun Nxt"
+    SUPER_CHANNEL_AMAZON_CHANNEL = "Super Channel Amazon Channel"
     SUPERFRESH_AMAZON_CHANNEL = "Superfresh Amazon Channel"
     SVT = "SVT"
     SWEET_TV = "Sweet.tv"
@@ -579,6 +587,12 @@ class Provider:
         },
         ProviderName.ASIANCRUSH.value: {"asiancrush", "asian crush"},
         ProviderName.ATRES_PLAYER.value: {"atres player", "atresplayer"},
+        ProviderName.ATRES_PLAYER_AMAZON_CHANNEL.value: {
+            "atres player amazon channel",
+            "atres player amazon channels",
+            "atresplayer amazon channel",
+            "atresplayer amazon channels",
+        },
         ProviderName.AXN_BLACK_AMAZON_CHANNEL.value: {"axn black amazon channel", "axn black amazon channels"},
         ProviderName.AXN_WHITE_AMAZON_CHANNEL.value: {"axn white amazon channel", "axn white amazon channels"},
         ProviderName.A_AND_E.value: {"a&e", "a and e"},
@@ -604,6 +618,10 @@ class Provider:
             "bfi player apple tv channels",
         },
         ProviderName.BINGE.value: {"binge"},
+        ProviderName.BINGE_AMAZON_CHANNEL.value: {
+            "binge amazon channel",
+            "binge amazon channels",
+        },
         ProviderName.BLOCKBUSTER.value: {"blockbuster"},
         ProviderName.BLOODY_MOVIES_AMAZON_CHANNEL.value: {
             "bloody movies amazon channel",
@@ -640,12 +658,22 @@ class Provider:
         ProviderName.CANAL_VOD.value: {"canal vod", "canalvod"},
         ProviderName.CATCHPLAY.value: {"catchplay"},
         ProviderName.CDA_PREMIUM.value: {"cda premium"},
+        ProviderName.CG_COLLECTION_AMAZON_CHANNEL.value: {
+            "cg collection amazon channel",
+            "cg collection amazon channels",
+            "cgcollection amazon channel",
+            "cgcollection amazon channels",
+        },
         ProviderName.CG_TV_STREAMING.value: {"cg tv streaming", "cgtv streaming"},
         ProviderName.CHAI_FLICKS.value: {"chai flicks"},
         ProviderName.CHANNEL_4_PLUS.value: {"channel 4 plus", "channel 4+"},
         ProviderName.CHANNEL_K_AMAZON_CHANNEL.value: {
             "channel k amazon channel",
             "channel k amazon channels",
+        },
+        ProviderName.CHAUPAL_AMAZON_CHANNEL.value: {
+            "chaupal amazon channel",
+            "chaupal amazon channels",
         },
         ProviderName.CHILI.value: {"chili"},
         ProviderName.CINDIE_AMAZON_CHANNEL.value: {
@@ -953,6 +981,10 @@ class Provider:
             "infinity selection amazon channel",
             "infinity selection amazon channels",
         },
+        ProviderName.INSOMNIA_AMAZON_CHANNEL.value: {
+            "insomnia amazon channel",
+            "insomnia amazon channels",
+        },
         ProviderName.IQIYI.value: {"iqiyi"},
         ProviderName.ITVX_PREMIUM.value: {"itvx premium", "itvx"},
         ProviderName.ITV_AMAZON_CHANNEL.value: {
@@ -1060,6 +1092,12 @@ class Provider:
             "magenta tv plus",
             "magentatv+",
             "magentatv plus",
+        },
+        ProviderName.MANORAMAMAX_AMAZON_CHANNEL.value: {
+            "manoramax amazon channel",
+            "manoramax amazon channels",
+            "manora max amazon channel",
+            "manora max amazon channels",
         },
         ProviderName.MAXDOME_STORE.value: {"maxdome store"},
         ProviderName.MEDIAKLIKK.value: {"mediaklikk", "media klikk", "mediaklik", "media klik"},
@@ -1276,6 +1314,12 @@ class Provider:
         ProviderName.SKY_X.value: {"sky x"},
         ProviderName.SLING_TV_ORANGE_AND_BLUE.value: {"sling tv orange and blue"},
         ProviderName.SONY_LIV.value: {"sony liv", "sonyliv", "sony liv "},
+        ProviderName.SONY_LIV_AMAZON_CHANNEL.value: {
+            "sonyliv amazon channel",
+            "sonyliv amazon channels",
+            "sony liv amazon channel",
+            "sony liv amazon channels",
+        },
         ProviderName.SONY_ONE_AMAZON_CHANNEL.value: {"sony one amazon channel", "sony one amazon channels"},
         ProviderName.SONY_PICTURES_AMAZON_CHANNEL.value: {
             "sony pictures amazon channel",
@@ -1355,6 +1399,10 @@ class Provider:
             "sundance now apple tv channels",
         },
         ProviderName.SUN_NXT.value: {"sun nxt", "sunnxt"},
+        ProviderName.SUPER_CHANNEL_AMAZON_CHANNEL.value: {
+            "super channel amazon channel",
+            "super channel amazon channels",
+        },
         ProviderName.SUPERFRESH_AMAZON_CHANNEL.value: {
             "superfresh amazon channel",
             "superfresh amazon channels",
