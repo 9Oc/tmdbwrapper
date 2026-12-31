@@ -249,6 +249,7 @@ class ProviderName(Enum):
     MEJANE = "meJane"
     MERCADO_PLAY = "Mercado Play"
     MEWATCH = "Mewatch"
+    MGM_AMAZON_CHANNEL = "MGM Amazon Channel"
     MGM_PLUS = "MGM Plus"
     MGM_PLUS_AMAZON_CHANNEL = "MGM+ Amazon Channel"
     MGM_PLUS_ROKU_PREMIUM_CHANNEL = "MGM Plus Roku Premium Channel"
@@ -1105,6 +1106,10 @@ class Provider:
         ProviderName.MEJANE.value: {"mejane", "me jane"},
         ProviderName.MERCADO_PLAY.value: {"mercado play"},
         ProviderName.MEWATCH.value: {"mewatch", "me watch"},
+        ProviderName.MGM_AMAZON_CHANNEL.value: {
+            "mgm amazon channel",
+            "mgm amazon channels",
+        },
         ProviderName.MGM_PLUS.value: {"mgm plus", "mgmplus", "mgm+"},
         ProviderName.MGM_PLUS_AMAZON_CHANNEL.value: {
             "mgm+ amazon channel",
