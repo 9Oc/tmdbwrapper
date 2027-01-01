@@ -122,6 +122,7 @@ class ProviderName(Enum):
     DISNEYNOW = "DisneyNOW"
     DISNEY_PLUS = "Disney Plus"
     DISNEY_PLUS_AMAZON_CHANNEL = "Disney+ Amazon Channel"
+    DOBRE_BO_POLSKIE_AMAZON_CHANNEL = "Dobre,bo polskie Amazon Channel"
     DOCPLAY = "DocPlay"
     DOCPLAY_AMAZON_CHANNEL = "DocPlay Amazon Channel"
     DOCSVILLE = "DOCSVILLE"
@@ -769,6 +770,12 @@ class Provider:
         ProviderName.DISNEY_PLUS_AMAZON_CHANNEL.value: {
             "disney+ amazon channel",
             "disney+ amazon channels",
+        },
+        ProviderName.DOBRE_BO_POLSKIE_AMAZON_CHANNEL.value: {
+            "dobre,bo polskie amazon channel",
+            "dobre,bo polskie amazon channels",
+            "dobre, bo polskie amazon channel",
+            "dobre, bo polskie amazon channels",
         },
         ProviderName.DOCPLAY.value: {"docplay"},
         ProviderName.DOCPLAY_AMAZON_CHANNEL.value: {
