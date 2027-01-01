@@ -302,6 +302,7 @@ class ProviderName(Enum):
     PEACOCK_AMAZON_CHANNEL = "Peacock Amazon Channel"
     PHILO = "Philo"
     PILOT_WP = "Pilot WP"
+    PLANET_HORROR_AMAZON_CHANNEL = "Planet Horror Amazon Channel"
     PLAY_SUISSE = "Play Suisse"
     PLAYER = "Player"
     PLEX = "Plex"
@@ -1257,6 +1258,10 @@ class Provider:
         },
         ProviderName.PHILO.value: {"philo"},
         ProviderName.PILOT_WP.value: {"pilot wp"},
+        ProviderName.PLANET_HORROR_AMAZON_CHANNEL.value: {
+            "planet horror amazon channel",
+            "planet horror amazon channels",
+        },
         ProviderName.PLAY_SUISSE.value: {"play suisse", "playsuisse"},
         ProviderName.PLAYER.value: {"player"},
         ProviderName.PLEX.value: {"plex"},
