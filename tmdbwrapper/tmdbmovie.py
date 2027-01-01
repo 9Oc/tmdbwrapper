@@ -33,6 +33,7 @@ class ProviderName(Enum):
     AMC_PLUS_AMAZON_CHANNEL = "AMC+ Amazon Channel"
     AMC_PLUS_APPLE_TV_CHANNEL = "AMC Plus Apple TV Channel"
     AMC_PLUS_ROKU_PREMIUM_CHANNEL = "AMC+ Roku Premium Channel"
+    ANNI_DUEMILA_AMAZON_CHANNEL = "Anni Duemila Amazon Channel"
     APPLE_TV = "Apple TV"
     APPLE_TV_AMAZON_CHANNEL = "Apple TV Amazon Channel"
     APPLE_TV_PLUS = "Apple TV+"
@@ -67,6 +68,7 @@ class ProviderName(Enum):
     BINGE_AMAZON_CHANNEL = "Binge Amazon Channel"
     BLOCKBUSTER = "Blockbuster"
     BLOODY_MOVIES_AMAZON_CHANNEL = "Bloody Movies Amazon Channel"
+    BLUE_SWAN_ENTERTAINMENT_PLUS_AMAZON_CHANNEL = "Blue Swan Entertainment+ Amazon Channel"
     BLUE_TV = "blue TV"
     BOOH_AMAZON_CHANNEL = "Booh Amazon Channel"
     BOX_BRAZIL_PLAY_AMAZON_CHANNEL = "Box Brazil Play Amazon Channel"
@@ -88,12 +90,16 @@ class ProviderName(Enum):
     CHAUPAL_AMAZON_CHANNEL = "Chaupal Amazon Channel"
     CHILI = "CHILI"
     CINDIE_AMAZON_CHANNEL = "Cindie Amazon Channel"
+    CINEART_PRESENTS_AMAZON_CHANNEL = "Cineart presents Amazon Channel"
     CINEASTERNA = "Cineasterna"
+    CINEAUTORE_AMAZON_CHANNEL = "CineAutore Amazon Channel"
     CINEMA_OF_HEARTS_AMAZON_CHANNEL = "Cinema of Hearts Amazon Channel"
     CINEMAS_A_LA_DEMANDE = "Cinemas a la Demande"
     CINEMAX_AMAZON_CHANNEL = "Cinemax Amazon Channel"
     CINEMAX_APPLE_TV_CHANNEL = "Cinemax Apple TV Channel"
     CINEMEMBER = "CineMember"
+    CINEAVVENTURA_AMAZON_CHANNEL = "CineAvventura Amazon Channel"
+    CINE_DARK_AMAZON_CHANNEL = "CINE Dark Amazon Channel"
     CINE_PLUS_OCS_AMAZON_CHANNEL = "Cine+ OCS Amazon Channel"
     CINOBO = "Cinobo"
     CINU = "Cinu"
@@ -129,6 +135,8 @@ class ProviderName(Enum):
     DOCURAMAFILMS_AMAZON_CHANNEL = "DocuramaFilms Amazon Channel"
     DRAKEN_FILM = "Draken Film"
     DRTV = "DRTV"
+    EAGLE_MAGIC_AMAZON_CHANNEL = "Eagle Magic Amazon Channel"
+    EAGLE_NO_LIMITS_AMAZON_CHANNEL = "Eagle No Limits Amazon Channel"
     ELISA_VIIHDE = "Elisa Viihde"
     EROS_NOW_AMAZON_CHANNEL = "Eros Now Amazon Channel"
     ETERNAL_FAMILY = "Eternal Family"
@@ -138,6 +146,7 @@ class ProviderName(Enum):
     FANDOR_AMAZON_CHANNEL = "Fandor Amazon Channel"
     FAR_EAST_AMAZON_CHANNEL = "Far East Amazon Channel"
     FAWESOME = "Fawesome"
+    FEAR_AMAZON_CHANNEL = "FEAR Amazon Channel"
     FETCH_TV = "Fetch TV"
     FILM_TOTAL_AMAZON_CHANNEL = "Film Total Amazon Channel"
     FILMBOX_PLUS = "FilmBox+"
@@ -164,10 +173,12 @@ class ProviderName(Enum):
     FRANATIC_AMAZON_CHANNEL = "Franatic Amazon Channel"
     FRANCE_CHANNEL_AMAZON_CHANNEL = "France Channel Amazon Channel"
     FRANCE_TV_AMAZON_CHANNEL = "France TV Amazon Channel"
+    FREAKS_ON_AMAZON_CHANNEL = "Freaks On Amazon Channel"
     FREEFORM = "Freeform"
     FREE_MOVIES_PLUS = "Free Movies Plus"
     FREENET_MEINVOD = "Freenet meinVOD"
     FUBOTV = "fuboTV"
+    FULL_ACTION_AMAZON_CHANNEL = "Full Action Amazon Channel"
     FXNOW = "FXNow"
     GALACTIC_STREAM_AMAZON_CHANNEL = "Galactic Stream Amazon Channel"
     GLOBOPLAY = "Globoplay"
@@ -200,6 +211,7 @@ class ProviderName(Enum):
     HUNGAMA_PLAY = "Hungama Play"
     ICITOUTV = "iciTouTV"
     IFLIX = "iflix"
+    ILLICO_PLUS_AMAZON_CHANNEL = "Illico+ Amazon Channel"
     INDIEFLIX = "IndieFlix"
     INFINITY_PLUS_PLAN_FAMILIAR_AMAZON_CHANNEL = "Infinity+ plan familiar Amazon Channel"
     INFINITY_SELECTION_AMAZON_CHANNEL = "Infinity Selection Amazon Channel"
@@ -225,7 +237,10 @@ class ProviderName(Enum):
     KOCOWA = "Kocowa"
     KPN = "KPN"
     LACINETEK = "LaCinetek"
+    LACINETEK_AMAZON_CHANNEL = "LaCinetek Amazon Channel"
+    LEONE_FILM_MAX_AMAZON_CHANNEL = "Leone Film MAX Amazon Channel"
     LEPSI_TV = "Lepsi TV"
+    LE_VITE_DEGLI_ALRTI_AMAZON_CHANNEL = "Le vite degli altri Amazon Channel"
     LIFETIME = "Lifetime"
     LIFETIME_MOVIE_CLUB = "Lifetime Movie Club"
     LINE_TV = "LINE TV"
@@ -277,8 +292,10 @@ class ProviderName(Enum):
     NETMOVIES = "NetMovies"
     NETZKINO = "Netzkino"
     NETZKINO_SELECT_AMAZON_CHANNEL = "Netzkino Select Amazon Channel"
+    NEXO_PLUS_AMAZON_CHANNEL = "Nexo+ Amazon Channel"
     NIGHT_FLIGHT_PLUS = "Night Flight Plus"
     NORDISK_FILM_PLUS = "Nordisk Film+"
+    NOVECENTO_AMAZON_CHANNEL = "Novecento Amazon Channel"
     NOW_TV = "Now TV"
     NOW_TV_CINEMA = "Now TV Cinema"
     NPO_START = "NPO Start"
@@ -289,6 +306,7 @@ class ProviderName(Enum):
     ONEPLAY = "Oneplay"
     ORANGE_VOD = "Orange VOD"
     OSN_PLUS = "OSN+"
+    OUTBUSTER_AMAZON_CHANNEL = "Outbuster Amazon Channel"
     OVID = "OVID"
     OZFLIX = "OzFlix"
     PARAMOUNT_PLUS = "Paramount Plus"
@@ -318,6 +336,7 @@ class ProviderName(Enum):
     QUEENS_CLUB_AMAZON_CHANNEL = "Queens Club Amazon Channel"
     RAI_PLAY = "Rai Play"
     RAKUTEN_TV = "Rakuten TV"
+    RARO_VIDEO_AMAZON_CHANNEL = "Raro Video Amazon Channel"
     RESERVA_IMOVISION_AMAZON_CHANNEL = "Reserva Imovision Amazon Channel"
     RETROCRUSH = "Retrocrush"
     RETROCRUSH_AMAZON_CHANNEL = "RetroCrush Amazon Channel"
@@ -334,6 +353,8 @@ class ProviderName(Enum):
     RUV = "RUV"
     SBS_ON_DEMAND = "SBS On Demand"
     SCREAMBOX_AMAZON_CHANNEL = "Screambox Amazon Channel"
+    SCREAM_HUB_AMAZON_CHANNEL = "Scream Hub Amazon Channel"
+    SERIAL_THRILLER_AMAZON_CHANNEL = "Serial Thriller Amazon Channel"
     SEVEN_ENTERTAINMENT_AMAZON_CHANNEL = "Seven Entertainment Amazon Channel"
     SF_ANYTIME = "SF Anytime"
     SFR_PLAY = "SFR Play"
@@ -536,6 +557,12 @@ class Provider:
             "amc plus roku premium channel",
             "amc plus roku premium channels",
         },
+        ProviderName.ANNI_DUEMILA_AMAZON_CHANNEL.value: {
+            "anni duemila amazon channel",
+            "anni duemila amazon channels",
+            "anni due mila amazon channel",
+            "anni due mila amazon channels",
+        },
         ProviderName.APPLE_TV.value: {"apple tv", "apple tv store", "appletv", "appletv store", "apple tvstore"},
         ProviderName.APPLE_TV_AMAZON_CHANNEL.value: {
             "apple tv amazon channel",
@@ -630,6 +657,14 @@ class Provider:
             "bloody movies amazon channel",
             "bloody movies amazon channels",
         },
+        ProviderName.BLUE_SWAN_ENTERTAINMENT_PLUS_AMAZON_CHANNEL.value: {
+            "blue swan entertainment+ amazon channel",
+            "blue swan entertainment+ amazon channels",
+            "blue swan entertainment + amazon channel",
+            "blue swan entertainment + amazon channels",
+            "blue swan entertainment plus amazon channel",
+            "blue swan entertainment plus amazon channels",
+        },
         ProviderName.BLUE_TV.value: {"blue tv", "bluetv"},
         ProviderName.BOOH_AMAZON_CHANNEL.value: {"booh amazon channel", "booh amazon channels"},
         ProviderName.BOX_BRAZIL_PLAY_AMAZON_CHANNEL.value: {
@@ -683,7 +718,17 @@ class Provider:
             "cindie amazon channel",
             "cindie amazon channels",
         },
+        ProviderName.CINEART_PRESENTS_AMAZON_CHANNEL.value: {
+            "cineart presents amazon channel",
+            "cineart presents amazon channels",
+        },
         ProviderName.CINEASTERNA.value: {"cineasterna"},
+        ProviderName.CINEAUTORE_AMAZON_CHANNEL.value: {
+            "cineautore amazon channel",
+            "cineautore amazon channels",
+            "cine autore amazon channel",
+            "cine autore amazon channels",
+        },
         ProviderName.CINEMA_OF_HEARTS_AMAZON_CHANNEL.value: {
             "cinema of hearts amazon channel",
             "cinema of hearts amazon channels",
@@ -698,6 +743,16 @@ class Provider:
             "cinemax apple tv channels",
         },
         ProviderName.CINEMEMBER.value: {"cinemember"},
+        ProviderName.CINEAVVENTURA_AMAZON_CHANNEL.value: {
+            "cineavventura amazon channel",
+            "cineavventura amazon channels",
+            "cine avventura amazon channel",
+            "cine avventura amazon channels",
+        },
+        ProviderName.CINE_DARK_AMAZON_CHANNEL.value: {
+            "cine dark amazon channel",
+            "cine dark amazon channels",
+        },
         ProviderName.CINE_PLUS_OCS_AMAZON_CHANNEL.value: {
             "cine+ ocs amazon channel",
             "cine+ ocs amazon channels",
@@ -800,6 +855,14 @@ class Provider:
         },
         ProviderName.DRAKEN_FILM.value: {"draken films", "draken film", "drakenfilm", "drakenfilms"},
         ProviderName.DRTV.value: {"drtv", "dr tv"},
+        ProviderName.EAGLE_MAGIC_AMAZON_CHANNEL.value: {
+            "eagle magic amazon channel",
+            "eagle magic amazon channels",
+        },
+        ProviderName.EAGLE_NO_LIMITS_AMAZON_CHANNEL.value: {
+            "eagle no limits amazon channel",
+            "eagle no limits amazon channels",
+        },
         ProviderName.ELISA_VIIHDE.value: {"elisa viihde"},
         ProviderName.EROS_NOW_AMAZON_CHANNEL.value: {
             "eros now amazon channel",
@@ -820,6 +883,10 @@ class Provider:
             "far east amazon channels",
         },
         ProviderName.FAWESOME.value: {"fawesome", "fawesome tv"},
+        ProviderName.FEAR_AMAZON_CHANNEL.value: {
+            "fear amazon channel",
+            "fear amazon channels",
+        },
         ProviderName.FETCH_TV.value: {"fetch tv", "fetchtv"},
         ProviderName.FILM_TOTAL_AMAZON_CHANNEL.value: {
             "film total amazon channel",
@@ -897,10 +964,18 @@ class Provider:
             "francetv amazon channel",
             "francetv amazon channels",
         },
+        ProviderName.FREAKS_ON_AMAZON_CHANNEL.value: {
+            "freaks on amazon channel",
+            "freaks on amazon channels",
+        },
         ProviderName.FREEFORM.value: {"freeform", "free form"},
         ProviderName.FREE_MOVIES_PLUS.value: {"free movies plus", "free movies+"},
         ProviderName.FREENET_MEINVOD.value: {"freenet meinvod"},
         ProviderName.FUBOTV.value: {"fubotv", "fubo tv"},
+        ProviderName.FULL_ACTION_AMAZON_CHANNEL.value: {
+            "full action amazon channel",
+            "full action amazon channels",
+        },
         ProviderName.FXNOW.value: {"fxnow", "fx now"},
         ProviderName.GALACTIC_STREAM_AMAZON_CHANNEL.value: {
             "galactic stream amazon channel",
@@ -985,6 +1060,14 @@ class Provider:
         ProviderName.HUNGAMA_PLAY.value: {"hungama play", "hungama ott"},
         ProviderName.ICITOUTV.value: {"icitoutv"},
         ProviderName.IFLIX.value: {"iflix"},
+        ProviderName.ILLICO_PLUS_AMAZON_CHANNEL.value: {
+            "illico+ amazon channel",
+            "illico+ amazon channels",
+            "illico + amazon channel",
+            "illico + amazon channels",
+            "illico plus amazon channel",
+            "illico plus amazon channels",
+        },
         ProviderName.INDIEFLIX.value: {"indieflix"},
         ProviderName.INFINITY_PLUS_PLAN_FAMILIAR_AMAZON_CHANNEL.value: {
             "infinity+ plan familiar amazon channel",
@@ -1052,7 +1135,19 @@ class Provider:
         ProviderName.KOCOWA.value: {"kocowa"},
         ProviderName.KPN.value: {"kpn"},
         ProviderName.LACINETEK.value: {"lacinetek"},
+        ProviderName.LACINETEK_AMAZON_CHANNEL.value: {
+            "lacinetek amazon channel",
+            "lacinetek amazon channels",
+        },
+        ProviderName.LEONE_FILM_MAX_AMAZON_CHANNEL.value: {
+            "leone film max amazon channel",
+            "leone film max amazon channels",
+        },
         ProviderName.LEPSI_TV.value: {"lepsi tv", "lepsitv", "lepšítv", "lepší tv"},
+        ProviderName.LE_VITE_DEGLI_ALRTI_AMAZON_CHANNEL.value: {
+            "le vite degli altri amazon channel",
+            "le vite degli altri amazon channels",
+        },
         ProviderName.LIFETIME.value: {"lifetime", "life time"},
         ProviderName.LIFETIME_MOVIE_CLUB.value: {"lifetime movie club", "life time movie club"},
         ProviderName.LINE_TV.value: {"line tv", "linetv"},
@@ -1214,8 +1309,20 @@ class Provider:
             "netzkino select amazon channel",
             "netzkino select amazon channels",
         },
+        ProviderName.NEXO_PLUS_AMAZON_CHANNEL.value: {
+            "nexo+ amazon channel",
+            "nexo+ amazon channels",
+            "nexo + amazon channel",
+            "nexo + amazon channels",
+            "nexo plus amazon channel",
+            "nexo plus amazon channels",
+        },
         ProviderName.NIGHT_FLIGHT_PLUS.value: {"night flight plus", "night flight+"},
         ProviderName.NORDISK_FILM_PLUS.value: {"nordisk film+", "nordisk film plus"},
+        ProviderName.NOVECENTO_AMAZON_CHANNEL.value: {
+            "novecento amazon channel",
+            "novecento amazon channels",
+        },
         ProviderName.NOW_TV.value: {"now tv"},
         ProviderName.NOW_TV_CINEMA.value: {"now tv cinema"},
         ProviderName.NPO_START.value: {"npo start"},
@@ -1226,6 +1333,10 @@ class Provider:
         ProviderName.ONEPLAY.value: {"oneplay"},
         ProviderName.ORANGE_VOD.value: {"orange vod"},
         ProviderName.OSN_PLUS.value: {"osn+", "osn plus"},
+        ProviderName.OUTBUSTER_AMAZON_CHANNEL.value: {
+            "outbuster amazon channel",
+            "outbuster amazon channels",
+        },
         ProviderName.OVID.value: {"ovid"},
         ProviderName.OZFLIX.value: {"ozflix"},
         ProviderName.PARAMOUNT_PLUS.value: {
@@ -1289,6 +1400,10 @@ class Provider:
         },
         ProviderName.RAI_PLAY.value: {"rai play", "raiplay"},
         ProviderName.RAKUTEN_TV.value: {"rakuten tv"},
+        ProviderName.RARO_VIDEO_AMAZON_CHANNEL.value: {
+            "raro video amazon channel",
+            "raro video amazon channels",
+        },
         ProviderName.RESERVA_IMOVISION_AMAZON_CHANNEL.value: {
             "reserva imovision amazon channel",
             "reserva imovision amazon channels",
@@ -1317,6 +1432,16 @@ class Provider:
             "screambox amazon channels",
             "scream box amazon channel",
             "scream box amazon channels",
+        },
+        ProviderName.SCREAM_HUB_AMAZON_CHANNEL.value: {
+            "scream hub amazon channel",
+            "scream hub amazon channels",
+            "screamhub amazon channel",
+            "screamhub amazon channels",
+        },
+        ProviderName.SERIAL_THRILLER_AMAZON_CHANNEL.value: {
+            "serial thriller amazon channel",
+            "serial thriller amazon channels",
         },
         ProviderName.SEVEN_ENTERTAINMENT_AMAZON_CHANNEL.value: {
             "seven entertainment amazon channel",
