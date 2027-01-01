@@ -752,6 +752,12 @@ class Provider:
         ProviderName.DIAMOND_FILMS_AMAZON_CHANNEL.value: {
             "diamond films amazon channel",
             "diamond films amazon channels",
+            "diamond films plus amazon channel",
+            "diamond films plus amazon channels",
+            "diamond films + amazon channel",
+            "diamond films + amazon channels",
+            "diamond films+ amazon channel",
+            "diamond films+ amazon channels",
         },
         ProviderName.DISASTER_X_AMAZON_CHANNEL.value: {
             "disaster x amazon channel",
