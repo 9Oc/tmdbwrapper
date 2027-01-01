@@ -18,6 +18,7 @@ class ProviderName(Enum):
     ACORNTV_AMAZON_CHANNEL = "AcornTV Amazon Channel"
     ACORNTV_APPLE_TV = "Acorn TV Apple TV"
     ACTION_MAX_AMAZON_CHANNEL = "Action Max Amazon Channel"
+    ACTION_ZONE_AMAZON_CHANNEL = "Action Zone Amazon Channel"
     ADRENALIN_AMAZON_CHANNEL = "Adrenalin Amazon channel"
     ADRENALINA_PURA_AMAZON_CHANNEL = "Adrenalina Pura Amazon channel"
     ADULT_SWIM = "Adult Swim"
@@ -504,6 +505,10 @@ class Provider:
         ProviderName.ACTION_MAX_AMAZON_CHANNEL.value: {
             "action max amazon channel",
             "action max amazon channels",
+        },
+        ProviderName.ACTION_ZONE_AMAZON_CHANNEL.value: {
+            "action zone amazon channel",
+            "action zone amazon channels",
         },
         ProviderName.ADRENALIN_AMAZON_CHANNEL.value: {
             "adrenalin amazon channel",
