@@ -86,6 +86,7 @@ class ProviderName(Enum):
     CG_COLLECTION_AMAZON_CHANNEL = "CG Collection Amazon channel"
     CG_TV_STREAMING = "CG TV STREAMING"
     CHAI_FLICKS = "Chai Flicks"
+    CHANNEL_101_AMAZON_CHANNEL = "Channel 101 Amazon Channel"
     CHANNEL_4_PLUS = "Channel 4 Plus"
     CHANNEL_K_AMAZON_CHANNEL = "Channel K Amazon Channel"
     CHAUPAL_AMAZON_CHANNEL = "Chaupal Amazon Channel"
@@ -149,6 +150,7 @@ class ProviderName(Enum):
     FAWESOME = "Fawesome"
     FEAR_AMAZON_CHANNEL = "FEAR Amazon Channel"
     FETCH_TV = "Fetch TV"
+    FIFTY_CENT_ACTION_AMAZON_CHANNEL = "Fifty cent Action Amazon Channel"
     FILM_TOTAL_AMAZON_CHANNEL = "Film Total Amazon Channel"
     FILMBOX_PLUS = "FilmBox+"
     FILMBOX_PLUS_NOW_AMAZON_CHANNEL = "FILMBOX+ Now Amazon Channel"
@@ -212,6 +214,7 @@ class ProviderName(Enum):
     HULU = "Hulu"
     HUNGAMA_PLAY = "Hungama Play"
     ICITOUTV = "iciTouTV"
+    ICON_FILM_AMAZON_CHANNEL = "Icon Film Amazon Channel"
     IFLIX = "iflix"
     ILLICO_PLUS_AMAZON_CHANNEL = "Illico+ Amazon Channel"
     INDIEFLIX = "IndieFlix"
@@ -323,6 +326,7 @@ class ProviderName(Enum):
     PEACOCK_AMAZON_CHANNEL = "Peacock Amazon Channel"
     PHILO = "Philo"
     PILOT_WP = "Pilot WP"
+    PINOY_BOX_OFFICE_AMAZON_CHANNEL = "Pinoy Box Office Amazon Channel"
     PLANET_HORROR_AMAZON_CHANNEL = "Planet Horror Amazon Channel"
     PLAY_SUISSE = "Play Suisse"
     PLAYER = "Player"
@@ -711,6 +715,10 @@ class Provider:
         },
         ProviderName.CG_TV_STREAMING.value: {"cg tv streaming", "cgtv streaming"},
         ProviderName.CHAI_FLICKS.value: {"chai flicks"},
+        ProviderName.CHANNEL_101_AMAZON_CHANNEL.value: {
+            "channel 101 amazon channel",
+            "channel 101 amazon channels",
+        },
         ProviderName.CHANNEL_4_PLUS.value: {"channel 4 plus", "channel 4+"},
         ProviderName.CHANNEL_K_AMAZON_CHANNEL.value: {
             "channel k amazon channel",
@@ -895,6 +903,10 @@ class Provider:
             "fear amazon channels",
         },
         ProviderName.FETCH_TV.value: {"fetch tv", "fetchtv"},
+        ProviderName.FIFTY_CENT_ACTION_AMAZON_CHANNEL.value: {
+            "fifty cent action amazon channel",
+            "fifty cent action amazon channels",
+        },
         ProviderName.FILM_TOTAL_AMAZON_CHANNEL.value: {
             "film total amazon channel",
             "film total amazon channels",
@@ -1074,6 +1086,10 @@ class Provider:
         ProviderName.HULU.value: {"hulu"},
         ProviderName.HUNGAMA_PLAY.value: {"hungama play", "hungama ott"},
         ProviderName.ICITOUTV.value: {"icitoutv"},
+        ProviderName.ICON_FILM_AMAZON_CHANNEL.value: {
+            "icon film amazon channel",
+            "icon film amazon channels",
+        },
         ProviderName.IFLIX.value: {"iflix"},
         ProviderName.ILLICO_PLUS_AMAZON_CHANNEL.value: {
             "illico+ amazon channel",
@@ -1394,6 +1410,12 @@ class Provider:
         },
         ProviderName.PHILO.value: {"philo"},
         ProviderName.PILOT_WP.value: {"pilot wp"},
+        ProviderName.PINOY_BOX_OFFICE_AMAZON_CHANNEL.value: {
+            "pinoy box office amazon channel",
+            "pinoy box office amazon channels",
+            "pinoy boxoffice amazon channel",
+            "pinoy boxoffice amazon channels",
+        },
         ProviderName.PLANET_HORROR_AMAZON_CHANNEL.value: {
             "planet horror amazon channel",
             "planet horror amazon channels",
