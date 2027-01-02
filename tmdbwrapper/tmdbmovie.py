@@ -95,6 +95,7 @@ class ProviderName(Enum):
     CINEART_PRESENTS_AMAZON_CHANNEL = "Cineart presents Amazon Channel"
     CINEASTERNA = "Cineasterna"
     CINEAUTORE_AMAZON_CHANNEL = "CineAutore Amazon Channel"
+    CINEFIL_WOW_PLUS_AMAZON_CHANNEL = "Cinefil Wow Plus Amazon Channel"
     CINEMA_OF_HEARTS_AMAZON_CHANNEL = "Cinema of Hearts Amazon Channel"
     CINEMAS_A_LA_DEMANDE = "Cinemas a la Demande"
     CINEMAX_AMAZON_CHANNEL = "Cinemax Amazon Channel"
@@ -142,6 +143,7 @@ class ProviderName(Enum):
     ELISA_VIIHDE = "Elisa Viihde"
     EROS_NOW_AMAZON_CHANNEL = "Eros Now Amazon Channel"
     ETERNAL_FAMILY = "Eternal Family"
+    EUROPEAN_CHANNEL_AMAZON_CHANNEL = "European Channel Amazon Channel"
     EYE_FILM_PLAYER = "Eye Film Player"
     FANDANGO_AT_HOME = "Fandango At Home"
     FANDOR = "Fandor"
@@ -226,6 +228,7 @@ class ProviderName(Enum):
     ITVX_PREMIUM = "ITVX Premium"
     ITV_AMAZON_CHANNEL = "ITV Amazon Channel"
     IWONDER_FULL_AMAZON_CHANNEL = "iWonder Full Amazon Channel"
+    JAIHO_AMAZON_CHANNEL = "JAIHO Amazon Channel"
     JIOHOTSTAR = "JioHotstar"
     JOYN = "Joyn"
     JOYN_PLUS = "Joyn Plus"
@@ -234,6 +237,7 @@ class ProviderName(Enum):
     JUSTWATCH_TV_PLUS = "JustWatch TV Plus"
     KANOPY = "Kanopy"
     KINO_FILM_COLLECTION_AMAZON_CHANNEL = "Kino Film Collection Amazon Channel"
+    KINO_FILMS_PLUS_AMAZON_CHANNEL = "kino films+ Amazon Channel"
     KINO_ON_DEMAND = "Kino on Demand"
     KINO_ORIENT_AMAZON_CHANNEL = "Kino Orient Amazon Channel"
     KINOPOISK = "Kinopoisk"
@@ -292,6 +296,7 @@ class ProviderName(Enum):
     MUBI = "MUBI"
     MUBI_AMAZON_CHANNEL = "MUBI Amazon Channel"
     MYMOVIES_ONE = "MYmovies One"
+    MY_THEATER_PLUS_AMAZON_CHANNEL = "My Theater Plus Amazon Channel"
     NBC = "NBC"
     NEON_TV = "Neon TV"
     NETFLIX = "Netflix"
@@ -300,6 +305,7 @@ class ProviderName(Enum):
     NETZKINO_SELECT_AMAZON_CHANNEL = "Netzkino Select Amazon Channel"
     NEXO_PLUS_AMAZON_CHANNEL = "Nexo+ Amazon Channel"
     NIGHT_FLIGHT_PLUS = "Night Flight Plus"
+    NIKKATSU_PLUS_AMAZON_CHANNEL = "Nikkatsu Plus Amazon Channel"
     NORDISK_FILM_PLUS = "Nordisk Film+"
     NOVECENTO_AMAZON_CHANNEL = "Novecento Amazon Channel"
     NOW_TV = "Now TV"
@@ -332,6 +338,8 @@ class ProviderName(Enum):
     PLAYER = "Player"
     PLEX = "Plex"
     PLEX_CHANNEL = "Plex Channel"
+    PLUS_GAGA_AMAZON_CHANNEL = "Plus GAGA Amazon Channel"
+    PLUS_SHOCHIKU_AMAZON_CHANNEL = "Plus Shochiku Amazon Channel"
     POLSAT_BOX_GO = "Polsat Box Go"
     PREMIER = "Premier"
     PREMIERE_MAX = "Premiere Max"
@@ -368,6 +376,7 @@ class ProviderName(Enum):
     SHADOWZ = "Shadowz"
     SHADOWZ_AMAZON_CHANNEL = "Shadowz Amazon Channel"
     SHAHID_VIP = "Shahid VIP"
+    SHIGEKI_STRONG_SP_AMAZON_CHANNEL = "Shigeki Strong SP Amazon Channel"
     SHOUT_FACTORY_TV = "Shout! Factory TV"
     SHOWMAX = "ShowMax"
     SHUDDER = "Shudder"
@@ -430,6 +439,7 @@ class ProviderName(Enum):
     TNT = "TNT"
     TOD = "TOD"
     TOD_TV = "TOD TV"
+    TOEI_ON_DEMAND_AMAZON_CHANNEL = "Toei On Demand Amazon Channel"
     TRIART_PLAY = "TriArt Play"
     TUBI_TV = "Tubi TV"
     TURK_ON_VIDEO_AMAZON_CHANNEL = "Turk On Video Amazon Channel"
@@ -744,6 +754,14 @@ class Provider:
             "cine autore amazon channel",
             "cine autore amazon channels",
         },
+        ProviderName.CINEFIL_WOW_PLUS_AMAZON_CHANNEL.value: {
+            "cinefil wow plus amazon channel",
+            "cinefil wow plus amazon channels",
+            "cinefil wow + amazon channel",
+            "cinefil wow + amazon channels",
+            "cinefil wow+ amazon channel",
+            "cinefil wow+ amazon channels",
+        },
         ProviderName.CINEMA_OF_HEARTS_AMAZON_CHANNEL.value: {
             "cinema of hearts amazon channel",
             "cinema of hearts amazon channels",
@@ -886,6 +904,10 @@ class Provider:
             "erosnow amazon channels",
         },
         ProviderName.ETERNAL_FAMILY.value: {"eternal family"},
+        ProviderName.EUROPEAN_CHANNEL_AMAZON_CHANNEL.value: {
+            "european channel amazon channel",
+            "european channel amazon channels",
+        },
         ProviderName.EYE_FILM_PLAYER.value: {"eye film player", "eyefilm player", "eyefilmplayer"},
         ProviderName.FANDANGO_AT_HOME.value: {"fandango at home", "fandango at home free"},
         ProviderName.FANDOR.value: {"fandor"},
@@ -1125,6 +1147,12 @@ class Provider:
         ProviderName.IWONDER_FULL_AMAZON_CHANNEL.value: {
             "iwonder full amazon channel",
             "iwonder full amazon channels",
+            "iwonderfull amazon channel",
+            "iwonderfull amazon channels",
+        },
+        ProviderName.JAIHO_AMAZON_CHANNEL.value: {
+            "jaiho amazon channel",
+            "jaiho amazon channels",
         },
         ProviderName.JIOHOTSTAR.value: {"jiohotstar", "jio hotstar"},
         ProviderName.JOYN.value: {"joyn"},
@@ -1157,6 +1185,14 @@ class Provider:
         ProviderName.KINO_FILM_COLLECTION_AMAZON_CHANNEL.value: {
             "kino film collection amazon channel",
             "kino film collection amazon channels",
+        },
+        ProviderName.KINO_FILMS_PLUS_AMAZON_CHANNEL.value: {
+            "kino films+ amazon channel",
+            "kino films+ amazon channels",
+            "kino films + amazon channel",
+            "kino films + amazon channels",
+            "kino films plus amazon channel",
+            "kino films plus amazon channels",
         },
         ProviderName.KINO_ON_DEMAND.value: {"kino on demand"},
         ProviderName.KINO_ORIENT_AMAZON_CHANNEL.value: {
@@ -1335,6 +1371,14 @@ class Provider:
         ProviderName.MUBI.value: {"mubi"},
         ProviderName.MUBI_AMAZON_CHANNEL.value: {"mubi amazon channel"},
         ProviderName.MYMOVIES_ONE.value: {"mymovies one", "my movies one"},
+        ProviderName.MY_THEATER_PLUS_AMAZON_CHANNEL.value: {
+            "my theater plus amazon channel",
+            "my theater plus amazon channels",
+            "my theater + amazon channel",
+            "my theater + amazon channels",
+            "my theater+ amazon channel",
+            "my theater+ amazon channels",
+        },
         ProviderName.NBC.value: {"nbc"},
         ProviderName.NEON_TV.value: {"neon tv"},
         ProviderName.NETFLIX.value: {"netflix", "netflix standard with ads", "netflix kids"},
@@ -1353,6 +1397,14 @@ class Provider:
             "nexo plus amazon channels",
         },
         ProviderName.NIGHT_FLIGHT_PLUS.value: {"night flight plus", "night flight+"},
+        ProviderName.NIKKATSU_PLUS_AMAZON_CHANNEL.value: {
+            "nikkatsu plus amazon channel",
+            "nikkatsu plus amazon channels",
+            "nikkatsu + amazon channel",
+            "nikkatsu + amazon channels",
+            "nikkatsu+ amazon channel",
+            "nikkatsu+ amazon channels",
+        },
         ProviderName.NORDISK_FILM_PLUS.value: {"nordisk film+", "nordisk film plus"},
         ProviderName.NOVECENTO_AMAZON_CHANNEL.value: {
             "novecento amazon channel",
@@ -1424,6 +1476,20 @@ class Provider:
         ProviderName.PLAYER.value: {"player"},
         ProviderName.PLEX.value: {"plex"},
         ProviderName.PLEX_CHANNEL.value: {"plex channel"},
+        ProviderName.PLUS_GAGA_AMAZON_CHANNEL.value: {
+            "plus gaga amazon channel",
+            "plus gaga amazon channels",
+            "gaga plus amazon channel",
+            "gaga plus amazon channels",
+            "+ gaga amazon channel",
+            "+ gaga amazon channels",
+        },
+        ProviderName.PLUS_SHOCHIKU_AMAZON_CHANNEL.value: {
+            "plus shochiku amazon channel",
+            "plus shochiku amazon channels",
+            "shochiku plus amazon channel",
+            "shochiku plus amazon channels",
+        },
         ProviderName.POLSAT_BOX_GO.value: {"polsat box go"},
         ProviderName.PREMIER.value: {"premier"},
         ProviderName.PREMIERE_MAX.value: {"premiere max"},
@@ -1493,6 +1559,10 @@ class Provider:
         ProviderName.SHADOWZ.value: {"shadowz"},
         ProviderName.SHADOWZ_AMAZON_CHANNEL.value: {"shadowz amazon channel", "shadowz amazon channels"},
         ProviderName.SHAHID_VIP.value: {"shahid vip"},
+        ProviderName.SHIGEKI_STRONG_SP_AMAZON_CHANNEL.value: {
+            "shigeki strong sp amazon channel",
+            "shigeki strong sp amazon channels",
+        },
         ProviderName.SHOUT_FACTORY_TV.value: {"shout factory tv", "shout! factory tv"},
         ProviderName.SHOWMAX.value: {"showmax"},
         ProviderName.SHUDDER.value: {"shudder"},
@@ -1640,6 +1710,10 @@ class Provider:
         ProviderName.TNT.value: {"tnt"},
         ProviderName.TOD.value: {"tod"},
         ProviderName.TOD_TV.value: {"tod tv"},
+        ProviderName.TOEI_ON_DEMAND_AMAZON_CHANNEL.value: {
+            "toei on demand amazon channel",
+            "toei on demand amazon channels",
+        },
         ProviderName.TRIART_PLAY.value: {"triart play"},
         ProviderName.TUBI_TV.value: {"tubi tv", "tubitv", "tubi"},
         ProviderName.TURK_ON_VIDEO_AMAZON_CHANNEL.value: {
