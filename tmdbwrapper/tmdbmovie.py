@@ -151,6 +151,7 @@ class ProviderName(Enum):
     FETCH_TV = "Fetch TV"
     FILM_TOTAL_AMAZON_CHANNEL = "Film Total Amazon Channel"
     FILMBOX_PLUS = "FilmBox+"
+    FILMBOX_PLUS_NOW_AMAZON_CHANNEL = "FILMBOX+ Now Amazon Channel"
     FILMELIER_PLUS_AMAZON_CHANNEL = "Filmelier Plus Amazon Channel"
     FILMIN = "Filmin"
     FILMINGO = "Filmingo"
@@ -231,6 +232,7 @@ class ProviderName(Enum):
     KANOPY = "Kanopy"
     KINO_FILM_COLLECTION_AMAZON_CHANNEL = "Kino Film Collection Amazon Channel"
     KINO_ON_DEMAND = "Kino on Demand"
+    KINO_ORIENT_AMAZON_CHANNEL = "Kino Orient Amazon Channel"
     KINOPOISK = "Kinopoisk"
     KIRJASTOKINO = "Kirjastokino"
     KLASSIKI = "Klassiki"
@@ -908,6 +910,14 @@ class Provider:
             "filmbox+ stream",
             "filmbox plus stream",
         },
+        ProviderName.FILMBOX_PLUS_NOW_AMAZON_CHANNEL.value: {
+            "filmbox+ now amazon channel",
+            "filmbox+ now amazon channels",
+            "filmbox + now amazon channel",
+            "filmbox + now amazon channels",
+            "filmbox plus now amazon channel",
+            "filmbox plus now amazon channels",
+        },
         ProviderName.FILMELIER_PLUS_AMAZON_CHANNEL.value: {
             "filmelier plus amazon channel",
             "filmelier plus amazon channels",
@@ -1133,6 +1143,10 @@ class Provider:
             "kino film collection amazon channels",
         },
         ProviderName.KINO_ON_DEMAND.value: {"kino on demand"},
+        ProviderName.KINO_ORIENT_AMAZON_CHANNEL.value: {
+            "kino orient amazon channel",
+            "kino orient amazon channels",
+        },
         ProviderName.KINOPOISK.value: {"kinopoisk"},
         ProviderName.KIRJASTOKINO.value: {"kirjastokino"},
         ProviderName.KLASSIKI.value: {"klassiki"},
